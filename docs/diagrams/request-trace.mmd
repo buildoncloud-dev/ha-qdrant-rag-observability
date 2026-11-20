@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    participant C as k6 / client
+    participant A as rag-api
+    participant E as embedding
+    participant Q as Qdrant (leader or any replica)
+    participant O as otel-collector
+    participant T as Tempo
+
+    C->>A: POST /v1/answer {collection, query, top_k}
+    activate A
+    Note over A: span "rag.answer" (root)
+    A->>A: span "rag.search"
+    A->>E: POST /embed {texts:[query]}<br/>traceparent header
+    activate E
+    Note over E: span "embed.batch" (child of client span)
+    E-->>A: vector(384)
+    deactivate E
+    A->>Q: POST /collections/{c}/points/query<br/>{query, limit, rescore}
+    Q-->>A: top-k points + payload
+    A->>A: span "generate" (mock LLM ~40ms)
+    A-->>C: {answer, citations, timings_ms}
+    deactivate A
+    A-)O: OTLP traces (batch)
+    E-)O: OTLP traces (batch)
+    O-)T: OTLP/gRPC 4317
+    Note over T: one trace, 6 spans, 2 services<br/>embed → search → generate

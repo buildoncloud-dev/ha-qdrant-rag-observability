@@ -1,0 +1,10 @@
+PASS|dr_demo holds 2000 points (got '2000', want >= 2000)
+PASS|located the pod that owns the shard (qdrant-1)
+PASS|collection snapshot created (dr_demo-5530179633483417-2026-11-20-10-14-26-1.snapshot)
+PASS|snapshot file present on the CSI volume
+PASS|snapshot file is not suspiciously small (7862272 bytes) (got '7862272', want >= 100000)
+PASS|VolumeSnapshot of qdrant-snapshots-qdrant-1 readyToUse (got '1', want '1')
+PASS|snapshot reports a restore size (2Gi)
+PASS|snapshot node resolved (rag-ha-worker)
+PASS|restored collection holds exactly 2000 points (got '2000', want '2000')
+PASS|restored collection answers a query (got '5', want '5')

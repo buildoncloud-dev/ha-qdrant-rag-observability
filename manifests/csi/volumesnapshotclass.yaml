@@ -1,0 +1,8 @@
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshotClass
+metadata:
+  name: qdrant-ssd-snap
+  labels:
+    app.kubernetes.io/part-of: ha-qdrant-rag-observability
+driver: hostpath.csi.k8s.io
+deletionPolicy: Retain

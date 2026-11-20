@@ -1,0 +1,94 @@
+# kubectl get pods -A @ after 2026-11-20T09:48:08Z
+NAMESPACE            NAME                                             READY   STATUS      RESTARTS   AGE     IP            NODE                   NOMINATED NODE   READINESS GATES
+default              csi-hostpathplugin-8mdwl                         5/5     Running     0          49m     10.244.3.9    rag-ha-worker          <none>           <none>
+default              csi-hostpathplugin-s9kt8                         5/5     Running     0          49m     10.244.2.6    rag-ha-worker3         <none>           <none>
+default              csi-hostpathplugin-sxtrd                         5/5     Running     0          49m     10.244.1.7    rag-ha-worker2         <none>           <none>
+kube-system          coredns-6f6b679f8f-qgk5j                         1/1     Running     0          67m     10.244.0.3    rag-ha-control-plane   <none>           <none>
+kube-system          coredns-6f6b679f8f-xsdrj                         1/1     Running     0          67m     10.244.0.2    rag-ha-control-plane   <none>           <none>
+kube-system          etcd-rag-ha-control-plane                        1/1     Running     0          67m     172.19.0.5    rag-ha-control-plane   <none>           <none>
+kube-system          kindnet-8zht4                                    1/1     Running     0          67m     172.19.0.3    rag-ha-worker3         <none>           <none>
+kube-system          kindnet-92lb7                                    1/1     Running     0          67m     172.19.0.4    rag-ha-worker          <none>           <none>
+kube-system          kindnet-98w6d                                    1/1     Running     0          67m     172.19.0.5    rag-ha-control-plane   <none>           <none>
+kube-system          kindnet-vjc69                                    1/1     Running     0          67m     172.19.0.2    rag-ha-worker2         <none>           <none>
+kube-system          kube-apiserver-rag-ha-control-plane              1/1     Running     0          67m     172.19.0.5    rag-ha-control-plane   <none>           <none>
+kube-system          kube-controller-manager-rag-ha-control-plane     1/1     Running     0          67m     172.19.0.5    rag-ha-control-plane   <none>           <none>
+kube-system          kube-proxy-5fnz9                                 1/1     Running     0          67m     172.19.0.2    rag-ha-worker2         <none>           <none>
+kube-system          kube-proxy-7wxrj                                 1/1     Running     0          67m     172.19.0.3    rag-ha-worker3         <none>           <none>
+kube-system          kube-proxy-svr8h                                 1/1     Running     0          67m     172.19.0.5    rag-ha-control-plane   <none>           <none>
+kube-system          kube-proxy-xgrj7                                 1/1     Running     0          67m     172.19.0.4    rag-ha-worker          <none>           <none>
+kube-system          kube-scheduler-rag-ha-control-plane              1/1     Running     0          67m     172.19.0.5    rag-ha-control-plane   <none>           <none>
+kube-system          snapshot-controller-658d748465-tpwnz             1/1     Running     0          36m     10.244.3.11   rag-ha-worker          <none>           <none>
+local-path-storage   local-path-provisioner-ccc7bf7fc-kt47j           1/1     Running     0          67m     10.244.0.4    rag-ha-control-plane   <none>           <none>
+observability        grafana-5f585c9767-lpzhg                         1/1     Running     0          27m     10.244.2.11   rag-ha-worker3         <none>           <none>
+observability        otel-collector-5c454f59f8-jdhth                  1/1     Running     0          31m     10.244.3.15   rag-ha-worker          <none>           <none>
+observability        prometheus-kube-state-metrics-7b9f54469c-826vf   1/1     Running     0          29m     10.244.3.16   rag-ha-worker          <none>           <none>
+observability        prometheus-server-7fff9977c8-2qx6r               1/1     Running     0          29m     10.244.1.10   rag-ha-worker2         <none>           <none>
+observability        tempo-f8f9dd5dd-rw8qc                            1/1     Running     0          31m     10.244.1.9    rag-ha-worker2         <none>           <none>
+qdrant               qdrant-0                                         1/1     Running     0          35m     10.244.2.9    rag-ha-worker3         <none>           <none>
+qdrant               qdrant-1                                         1/1     Running     0          35m     10.244.3.14   rag-ha-worker          <none>           <none>
+qdrant               qdrant-2                                         1/1     Running     0          35m     10.244.1.8    rag-ha-worker2         <none>           <none>
+rag                  embedding-56657df794-ffpc4                       1/1     Running     0          26m     10.244.3.17   rag-ha-worker          <none>           <none>
+rag                  embedding-56657df794-lwlvm                       1/1     Running     0          26m     10.244.2.12   rag-ha-worker3         <none>           <none>
+rag                  k6-e2e-bench-binary-98427                        0/1     Completed   0          11s     10.244.1.23   rag-ha-worker2         <none>           <none>
+rag                  k6-e2e-bench-float32-d55hd                       0/1     Completed   0          23s     10.244.1.21   rag-ha-worker2         <none>           <none>
+rag                  k6-e2e-bench-scalar-2wjfq                        0/1     Completed   0          17s     10.244.1.22   rag-ha-worker2         <none>           <none>
+rag                  k6-ingest-lj7b7                                  0/1     Completed   0          3m26s   10.244.1.15   rag-ha-worker2         <none>           <none>
+rag                  k6-query-text-kzs5g                              0/1     Completed   0          2m44s   10.244.1.17   rag-ha-worker2         <none>           <none>
+rag                  k6-query-vector-g75kg                            0/1     Completed   0          2m49s   10.244.1.16   rag-ha-worker2         <none>           <none>
+rag                  k6-vec-bench-binary-c6wvn                        0/1     Completed   0          28s     10.244.1.20   rag-ha-worker2         <none>           <none>
+rag                  k6-vec-bench-float32-4pvtb                       0/1     Completed   0          35s     10.244.1.18   rag-ha-worker2         <none>           <none>
+rag                  k6-vec-bench-scalar-2h4vw                        0/1     Completed   0          31s     10.244.1.19   rag-ha-worker2         <none>           <none>
+rag                  rag-api-5bd5df6f6b-vpvxx                         1/1     Running     0          3m33s   10.244.1.14   rag-ha-worker2         <none>           <none>
+rag                  rag-api-5bd5df6f6b-z8cld                         1/1     Running     0          3m38s   10.244.2.14   rag-ha-worker3         <none>           <none>
+
+# qdrant pods @ after
+NAME       READY   STATUS    RESTARTS   AGE   IP            NODE             NOMINATED NODE   READINESS GATES
+qdrant-0   1/1     Running   0          35m   10.244.2.9    rag-ha-worker3   <none>           <none>
+qdrant-1   1/1     Running   0          35m   10.244.3.14   rag-ha-worker    <none>           <none>
+qdrant-2   1/1     Running   0          35m   10.244.1.8    rag-ha-worker2   <none>           <none>
+
+# pdb @ after
+NAME     MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+qdrant   N/A             1                 1                     35m
+
+# events @ after
+rag             2m45s       Normal    Pulled                  pod/k6-query-text-kzs5g                               Container image "grafana/k6:0.54.0" already present on machine
+rag             2m45s       Normal    SuccessfulCreate        job/k6-query-text                                     Created pod: k6-query-text-kzs5g
+rag             2m44s       Normal    Started                 pod/k6-query-text-kzs5g                               Started container k6
+rag             2m41s       Normal    Completed               job/k6-query-text                                     Job completed
+rag             36s         Normal    Scheduled               pod/k6-vec-bench-float32-4pvtb                        Successfully assigned rag/k6-vec-bench-float32-4pvtb to rag-ha-worker2
+rag             36s         Normal    SuccessfulCreate        job/k6-vec-bench-float32                              Created pod: k6-vec-bench-float32-4pvtb
+rag             36s         Normal    Started                 pod/k6-vec-bench-float32-4pvtb                        Started container k6
+rag             36s         Normal    Created                 pod/k6-vec-bench-float32-4pvtb                        Created container k6
+rag             36s         Normal    Pulled                  pod/k6-vec-bench-float32-4pvtb                        Container image "grafana/k6:0.54.0" already present on machine
+rag             33s         Normal    Completed               job/k6-vec-bench-float32                              Job completed
+rag             32s         Normal    Pulled                  pod/k6-vec-bench-scalar-2h4vw                         Container image "grafana/k6:0.54.0" already present on machine
+rag             32s         Normal    Scheduled               pod/k6-vec-bench-scalar-2h4vw                         Successfully assigned rag/k6-vec-bench-scalar-2h4vw to rag-ha-worker2
+rag             32s         Normal    Created                 pod/k6-vec-bench-scalar-2h4vw                         Created container k6
+rag             32s         Normal    Started                 pod/k6-vec-bench-scalar-2h4vw                         Started container k6
+rag             32s         Normal    SuccessfulCreate        job/k6-vec-bench-scalar                               Created pod: k6-vec-bench-scalar-2h4vw
+rag             29s         Normal    SuccessfulCreate        job/k6-vec-bench-binary                               Created pod: k6-vec-bench-binary-c6wvn
+rag             29s         Normal    Scheduled               pod/k6-vec-bench-binary-c6wvn                         Successfully assigned rag/k6-vec-bench-binary-c6wvn to rag-ha-worker2
+rag             29s         Normal    Completed               job/k6-vec-bench-scalar                               Job completed
+rag             28s         Normal    Created                 pod/k6-vec-bench-binary-c6wvn                         Created container k6
+rag             28s         Normal    Started                 pod/k6-vec-bench-binary-c6wvn                         Started container k6
+rag             28s         Normal    Pulled                  pod/k6-vec-bench-binary-c6wvn                         Container image "grafana/k6:0.54.0" already present on machine
+rag             25s         Normal    Completed               job/k6-vec-bench-binary                               Job completed
+rag             24s         Normal    Scheduled               pod/k6-e2e-bench-float32-d55hd                        Successfully assigned rag/k6-e2e-bench-float32-d55hd to rag-ha-worker2
+rag             24s         Normal    SuccessfulCreate        job/k6-e2e-bench-float32                              Created pod: k6-e2e-bench-float32-d55hd
+rag             23s         Normal    Started                 pod/k6-e2e-bench-float32-d55hd                        Started container k6
+rag             23s         Normal    Pulled                  pod/k6-e2e-bench-float32-d55hd                        Container image "grafana/k6:0.54.0" already present on machine
+rag             23s         Normal    Created                 pod/k6-e2e-bench-float32-d55hd                        Created container k6
+rag             19s         Normal    Completed               job/k6-e2e-bench-float32                              Job completed
+rag             18s         Normal    SuccessfulCreate        job/k6-e2e-bench-scalar                               Created pod: k6-e2e-bench-scalar-2wjfq
+rag             18s         Normal    Scheduled               pod/k6-e2e-bench-scalar-2wjfq                         Successfully assigned rag/k6-e2e-bench-scalar-2wjfq to rag-ha-worker2
+rag             17s         Normal    Started                 pod/k6-e2e-bench-scalar-2wjfq                         Started container k6
+rag             17s         Normal    Pulled                  pod/k6-e2e-bench-scalar-2wjfq                         Container image "grafana/k6:0.54.0" already present on machine
+rag             17s         Normal    Created                 pod/k6-e2e-bench-scalar-2wjfq                         Created container k6
+rag             12s         Normal    Completed               job/k6-e2e-bench-scalar                               Job completed
+rag             12s         Normal    SuccessfulCreate        job/k6-e2e-bench-binary                               Created pod: k6-e2e-bench-binary-98427
+rag             12s         Normal    Scheduled               pod/k6-e2e-bench-binary-98427                         Successfully assigned rag/k6-e2e-bench-binary-98427 to rag-ha-worker2
+rag             11s         Normal    Started                 pod/k6-e2e-bench-binary-98427                         Started container k6
+rag             11s         Normal    Created                 pod/k6-e2e-bench-binary-98427                         Created container k6
+rag             11s         Normal    Pulled                  pod/k6-e2e-bench-binary-98427                         Container image "grafana/k6:0.54.0" already present on machine
+rag             7s          Normal    Completed               job/k6-e2e-bench-binary                               Job completed

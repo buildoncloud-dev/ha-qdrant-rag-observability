@@ -1,0 +1,86 @@
+# Qdrant HA cluster (chart qdrant/qdrant 1.20.2 == app v1.20.2)
+# The chart's initialize.sh bootstraps Raft: qdrant-0 is the initial peer (--uri),
+# qdrant-1/2 join with --bootstrap http://qdrant-0.qdrant-headless:6335.
+replicaCount: 3
+
+image:
+  repository: docker.io/qdrant/qdrant
+  tag: "v1.20.2"
+  pullPolicy: IfNotPresent
+
+podManagementPolicy: Parallel
+updateStrategy:
+  type: RollingUpdate
+  rollingUpdate:
+    partition: 0
+
+resources:
+  requests: {cpu: 300m, memory: 640Mi}
+  limits: {memory: 2Gi}
+
+persistence:
+  size: 3Gi
+  storageClassName: qdrant-ssd
+  accessModes: ["ReadWriteOnce"]
+
+# Collection snapshots are written here; the CSI VolumeSnapshot in scenario 05
+# snapshots this PVC (it is the only Qdrant volume that holds a self-contained artifact).
+snapshotPersistence:
+  enabled: true
+  size: 2Gi
+  storageClassName: qdrant-ssd
+  accessModes: ["ReadWriteOnce"]
+
+# 3 replicas must never share a node: that is what makes a single node failure a no-op.
+affinity:
+  podAntiAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchExpressions:
+            - {key: app.kubernetes.io/name, operator: In, values: [qdrant]}
+            - {key: app.kubernetes.io/instance, operator: In, values: [qdrant]}
+        topologyKey: kubernetes.io/hostname
+
+topologySpreadConstraints:
+  - maxSkew: 1
+    topologyKey: topology.kubernetes.io/zone
+    whenUnsatisfiable: ScheduleAnyway
+    labelSelector:
+      matchLabels: {app.kubernetes.io/name: qdrant}
+
+# Voluntary disruptions: one pod at a time, so a drain never takes 2 of 3 Raft peers.
+podDisruptionBudget:
+  enabled: true
+  maxUnavailable: 1
+
+readinessProbe:
+  enabled: true
+  initialDelaySeconds: 5
+  periodSeconds: 5
+  failureThreshold: 12
+startupProbe:
+  enabled: true
+  initialDelaySeconds: 5
+  periodSeconds: 5
+  failureThreshold: 60
+
+config:
+  cluster:
+    enabled: true
+    p2p:
+      port: 6335
+      enable_tls: false
+    consensus:
+      tick_period_ms: 100
+  service:
+    enable_tls: false
+  storage:
+    # mmap storage: vectors live on disk, RSS stays flat as collections grow
+    on_disk_payload: true
+  telemetry_disabled: true
+
+metrics:
+  serviceMonitor:
+    enabled: false # no prometheus-operator in this POC; Prometheus scrapes pods directly
+
+apiKey: false

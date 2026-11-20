@@ -1,0 +1,16 @@
+# StorageClass used by Qdrant and by the restore job.
+# WaitForFirstConsumer + strict topology is what makes a node-local RWO volume
+# land on the node that will run the pod (and makes the restored volume land on
+# the node that holds the snapshot data).
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: qdrant-ssd
+  labels:
+    app.kubernetes.io/part-of: ha-qdrant-rag-observability
+provisioner: hostpath.csi.k8s.io
+volumeBindingMode: WaitForFirstConsumer
+allowVolumeExpansion: true
+reclaimPolicy: Delete
+parameters:
+  kind: fast # 100Gi advertised capacity per node by the hostpath driver

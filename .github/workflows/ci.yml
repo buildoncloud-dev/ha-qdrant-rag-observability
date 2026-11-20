@@ -1,0 +1,84 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: "3.11"
+  KUBECONFORM_VERSION: "0.6.7"
+  SHELLCHECK_VERSION: "v0.10.0"
+
+jobs:
+  static:
+    name: static checks (no cluster)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install python tooling
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyyaml==6.0.2 pytest==8.3.3 yamllint==1.35.1
+
+      - name: Install kubeconform
+        run: |
+          curl -fsSL "https://github.com/yannh/kubeconform/releases/download/v${KUBECONFORM_VERSION}/kubeconform-linux-amd64.tar.gz" \
+            | tar -xz -C /usr/local/bin kubeconform
+          kubeconform -v
+
+      - name: Install shellcheck
+        run: |
+          curl -fsSL "https://github.com/koalaman/shellcheck/releases/download/${SHELLCHECK_VERSION}/shellcheck-${SHELLCHECK_VERSION}.linux.x86_64.tar.xz" \
+            | tar -xJ -C /tmp
+          sudo install "/tmp/shellcheck-${SHELLCHECK_VERSION}/shellcheck" /usr/local/bin/shellcheck
+          shellcheck --version
+
+      - name: Shellcheck scripts
+        run: shellcheck -S warning -x scripts/*.sh scripts/scenarios/*.sh
+
+      - name: YAML lint
+        run: yamllint -c .yamllint manifests helm
+
+      - name: kubeconform manifests
+        run: kubeconform -strict -summary -ignore-missing-schemas manifests/
+
+      - name: Python compile
+        run: python -m compileall -q src scripts tests
+
+      - name: Unit tests (no cluster)
+        run: python -m pytest -q tests/unit --no-header
+
+      - name: Helm chart setup
+        run: |
+          helm repo add qdrant https://qdrant.github.io/qdrant-helm
+          helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+          helm repo add grafana https://grafana.github.io/helm-charts
+          helm repo update
+
+      - name: Render charts with our values
+        run: |
+          mkdir -p .cache
+          helm template qdrant qdrant/qdrant --version 1.20.2 -f helm/qdrant-values.yaml > .cache/render-qdrant.yaml
+          helm template prometheus prometheus-community/prometheus --version 27.9.0 -f helm/prometheus-values.yaml > .cache/render-prometheus.yaml
+          helm template grafana grafana/grafana --version 8.6.2 -f helm/grafana-values.yaml > .cache/render-grafana.yaml
+
+      - name: kubeconform rendered charts
+        run: |
+          kubeconform -strict -summary -ignore-missing-schemas -kubernetes-version 1.31.0 \
+            .cache/render-qdrant.yaml .cache/render-prometheus.yaml .cache/render-grafana.yaml
+
+      - name: Dashboards are reproducible
+        run: |
+          python scripts/gen_dashboards.py
+          git diff --exit-code -- manifests/grafana/dashboards

@@ -1,0 +1,3 @@
+PASS|scalar int8 keeps recall@10 >= 0.90 (1.0)
+PASS|binary quantization keeps recall@10 >= 0.70 (0.98)
+FAIL|binary collection is smaller on disk than float32 (4562944 < 3969024)

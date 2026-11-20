@@ -1,0 +1,26 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: rag-ha
+# 1 control plane + 3 workers: enough to spread 3 Qdrant replicas across nodes
+# (required podAntiAffinity) and still survive a full node drain.
+nodes:
+  - role: control-plane
+    labels:
+      node-pool: system
+  - role: worker
+    labels:
+      node-pool: storage
+      topology.kubernetes.io/zone: zone-a
+  - role: worker
+    labels:
+      node-pool: storage
+      topology.kubernetes.io/zone: zone-b
+  - role: worker
+    labels:
+      node-pool: storage
+      topology.kubernetes.io/zone: zone-c
+networking:
+  apiServerAddress: "127.0.0.1"
+  apiServerPort: 6443
+  podSubnet: "10.244.0.0/16"
+  serviceSubnet: "10.96.0.0/12"

@@ -1,0 +1,1 @@
+{"ok": true, "trace_id": "146292bef647bcb6ee7ea13ff96287f4", "span_count": 6, "services": ["rag-api", "rag-embed"], "missing": []}

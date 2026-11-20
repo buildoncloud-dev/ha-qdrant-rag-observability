@@ -1,0 +1,196 @@
+# Derived from kubernetes-csi/csi-driver-host-path v1.16.1
+# deploy/kubernetes-distributed/hostpath/csi-hostpath-plugin.yaml (DaemonSet variant:
+# one plugin per node, per-node provisioning via --node-deployment=true).
+#
+# Changes vs upstream (all pinned in scripts/versions.env):
+#   1. added the csi-snapshotter sidecar in node-deployment mode, so VolumeSnapshot
+#      works on a node-local driver (upstream distributed deployment ships no snapshotter);
+#   2. no external-attacher: hostpath volumes are node-local, CSIDriver.attachRequired=false;
+#   3. resource requests/limits added so 4 nodes fit the memory budget.
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: csi-hostpathplugin
+  namespace: default
+  labels: &labels
+    app.kubernetes.io/instance: hostpath.csi.k8s.io
+    app.kubernetes.io/part-of: csi-driver-host-path
+    app.kubernetes.io/name: csi-hostpathplugin
+    app.kubernetes.io/component: plugin
+spec:
+  selector:
+    matchLabels: *labels
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 1}
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: csi-provisioner
+      priorityClassName: system-node-critical
+      containers:
+        - name: csi-provisioner
+          image: registry.k8s.io/sig-storage/csi-provisioner:v5.2.0
+          args:
+            - -v=2
+            - --csi-address=/csi/csi.sock
+            - --feature-gates=Topology=true
+            - --node-deployment=true
+            # required: CSIDriver.storageCapacity=true makes the scheduler pick a node from
+            # CSIStorageCapacity objects; without publishing them every node looks full
+            - --enable-capacity
+            - --capacity-ownerref-level=0
+            - --strict-topology=true
+            - --immediate-topology=false
+            - --worker-threads=5
+          env:
+            - name: NODE_NAME
+              valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
+            - name: NAMESPACE
+              valueFrom: {fieldRef: {fieldPath: metadata.namespace}}
+            - name: POD_NAME
+              valueFrom: {fieldRef: {fieldPath: metadata.name}}
+          securityContext: {privileged: true}
+          resources:
+            requests: {cpu: 10m, memory: 32Mi}
+            limits: {memory: 128Mi}
+          volumeMounts:
+            - {mountPath: /csi, name: socket-dir}
+
+        # --- added: node-deployment snapshotter (upstream distributed has none) ---
+        - name: csi-snapshotter
+          image: registry.k8s.io/sig-storage/csi-snapshotter:v8.2.0
+          args:
+            - -v=2
+            - --csi-address=/csi/csi.sock
+            - --node-deployment=true
+            # node-deployment mode refuses leader election: the per-node pod IS the leader
+            - --leader-election=false
+          env:
+            - name: NODE_NAME
+              valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
+            - name: NAMESPACE
+              valueFrom: {fieldRef: {fieldPath: metadata.namespace}}
+            - name: POD_NAME
+              valueFrom: {fieldRef: {fieldPath: metadata.name}}
+          securityContext: {privileged: true}
+          resources:
+            requests: {cpu: 10m, memory: 32Mi}
+            limits: {memory: 128Mi}
+          volumeMounts:
+            - {mountPath: /csi, name: socket-dir}
+
+        - name: node-driver-registrar
+          image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.12.0
+          args:
+            - --v=2
+            - --csi-address=/csi/csi.sock
+            - --kubelet-registration-path=/var/lib/kubelet/plugins/csi-hostpath/csi.sock
+          securityContext: {privileged: true}
+          env:
+            - name: KUBE_NODE_NAME
+              valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
+          resources:
+            requests: {cpu: 10m, memory: 24Mi}
+            limits: {memory: 96Mi}
+          volumeMounts:
+            - {mountPath: /csi, name: socket-dir}
+            - {mountPath: /registration, name: registration-dir}
+            - {mountPath: /csi-data-dir, name: csi-data-dir}
+
+        - name: hostpath
+          image: registry.k8s.io/sig-storage/hostpathplugin:v1.15.0
+          args:
+            - --drivername=hostpath.csi.k8s.io
+            - --v=2
+            - --endpoint=$(CSI_ENDPOINT)
+            - --nodeid=$(KUBE_NODE_NAME)
+            - --capacity=slow=10Gi
+            - --capacity=fast=100Gi
+          env:
+            - {name: CSI_ENDPOINT, value: "unix:///csi/csi.sock"}
+            - name: KUBE_NODE_NAME
+              valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
+          securityContext: {privileged: true}
+          ports:
+            - {containerPort: 9898, name: healthz, protocol: TCP}
+          livenessProbe:
+            failureThreshold: 5
+            httpGet: {path: /healthz, port: healthz}
+            initialDelaySeconds: 10
+            timeoutSeconds: 3
+            periodSeconds: 2
+          resources:
+            requests: {cpu: 10m, memory: 40Mi}
+            limits: {memory: 160Mi}
+          volumeMounts:
+            - {mountPath: /csi, name: socket-dir}
+            - {mountPath: /var/lib/kubelet/pods, mountPropagation: Bidirectional, name: mountpoint-dir}
+            - {mountPath: /var/lib/kubelet/plugins, mountPropagation: Bidirectional, name: plugins-dir}
+            - {mountPath: /csi-data-dir, name: csi-data-dir}
+            - {mountPath: /dev, name: dev-dir}
+
+        - name: liveness-probe
+          image: registry.k8s.io/sig-storage/livenessprobe:v2.15.0
+          args: ["--csi-address=/csi/csi.sock", "--health-port=9898"]
+          resources:
+            requests: {cpu: 5m, memory: 16Mi}
+            limits: {memory: 64Mi}
+          volumeMounts:
+            - {mountPath: /csi, name: socket-dir}
+
+      volumes:
+        - hostPath: {path: /var/lib/kubelet/plugins/csi-hostpath, type: DirectoryOrCreate}
+          name: socket-dir
+        - hostPath: {path: /var/lib/kubelet/pods, type: DirectoryOrCreate}
+          name: mountpoint-dir
+        - hostPath: {path: /var/lib/kubelet/plugins_registry, type: Directory}
+          name: registration-dir
+        - hostPath: {path: /var/lib/kubelet/plugins, type: Directory}
+          name: plugins-dir
+        - hostPath: {path: /var/lib/csi-hostpath-data/, type: DirectoryOrCreate}
+          name: csi-data-dir
+        - hostPath: {path: /dev, type: Directory}
+          name: dev-dir
+
+---
+# The DaemonSet shares one ServiceAccount between the provisioner and the snapshotter,
+# so that SA needs the snapshotter ClusterRole as well.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: csi-hostpath-snapshotter
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: external-snapshotter-runner
+subjects:
+  - kind: ServiceAccount
+    name: csi-provisioner
+    namespace: default
+---
+# In node-deployment mode the snapshotter resolves PVC -> PV -> node affinity to decide
+# whether a VolumeSnapshot belongs to its node. Upstream's snapshotter RBAC has no PV/PVC
+# reads, and without them the sidecar silently ignores every VolumeSnapshot.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: csi-hostpath-node-snapshots
+rules:
+  - apiGroups: [""]
+    resources: ["persistentvolumes", "persistentvolumeclaims"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: csi-hostpath-node-snapshots
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: csi-hostpath-node-snapshots
+subjects:
+  - kind: ServiceAccount
+    name: csi-provisioner
+    namespace: default

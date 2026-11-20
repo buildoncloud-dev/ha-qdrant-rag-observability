@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: embedding
+  namespace: rag
+  labels: {app: embedding, app.kubernetes.io/name: embedding, app.kubernetes.io/part-of: rag}
+spec:
+  replicas: 2
+  revisionHistoryLimit: 2
+  selector:
+    matchLabels: {app: embedding}
+  strategy:
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  template:
+    metadata:
+      labels: {app: embedding, app.kubernetes.io/name: embedding, app.kubernetes.io/part-of: rag}
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector: {matchLabels: {app: embedding}}
+      terminationGracePeriodSeconds: 20
+      containers:
+        - name: embedding
+          image: rag-embed:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - {name: http, containerPort: 8080}
+          env:
+            - {name: OTEL_EXPORTER_OTLP_ENDPOINT, value: "http://otel-collector.observability.svc.cluster.local:4318"}
+            - {name: ORT_INTRA_THREADS, value: "4"}
+            - {name: MAX_BATCH, value: "128"}
+            - {name: APP_VERSION, value: "0.1.0"}
+          resources:
+            requests: {cpu: 700m, memory: 700Mi}
+            limits: {cpu: "2", memory: 1200Mi}
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            initialDelaySeconds: 20
+            periodSeconds: 15
+            failureThreshold: 3
+          lifecycle:
+            preStop:
+              exec: {command: ["sh", "-c", "sleep 3"]}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: embedding
+  namespace: rag
+  labels: {app: embedding}
+spec:
+  selector: {app: embedding}
+  ports:
+    - {name: http, port: 8080, targetPort: http}

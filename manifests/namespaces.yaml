@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: qdrant
+  labels: {app.kubernetes.io/part-of: ha-qdrant-rag-observability}
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: rag
+  labels: {app.kubernetes.io/part-of: ha-qdrant-rag-observability}
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: observability
+  labels: {app.kubernetes.io/part-of: ha-qdrant-rag-observability}

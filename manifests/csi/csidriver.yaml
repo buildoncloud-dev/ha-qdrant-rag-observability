@@ -1,0 +1,22 @@
+# Vendored from kubernetes-csi/csi-driver-host-path v1.16.1
+# deploy/kubernetes-distributed/hostpath/csi-hostpath-driverinfo.yaml
+# attachRequired=false is the important bit: hostpath volumes are node-local, there is
+# no external-attacher in the DaemonSet, and without this object the attach/detach
+# controller waits for an attacher that will never answer.
+apiVersion: storage.k8s.io/v1
+kind: CSIDriver
+metadata:
+  name: hostpath.csi.k8s.io
+  labels:
+    app.kubernetes.io/instance: hostpath.csi.k8s.io
+    app.kubernetes.io/part-of: csi-driver-host-path
+    app.kubernetes.io/name: hostpath.csi.k8s.io
+    app.kubernetes.io/component: csi-driver
+spec:
+  volumeLifecycleModes:
+    - Persistent
+    - Ephemeral
+  podInfoOnMount: true
+  attachRequired: false
+  storageCapacity: true
+  fsGroupPolicy: File

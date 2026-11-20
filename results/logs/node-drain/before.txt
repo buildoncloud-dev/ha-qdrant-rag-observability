@@ -1,0 +1,95 @@
+# kubectl get pods -A @ before 2026-11-20T09:55:57Z
+NAMESPACE            NAME                                             READY   STATUS      RESTARTS   AGE     IP            NODE                   NOMINATED NODE   READINESS GATES
+default              csi-hostpathplugin-8mdwl                         5/5     Running     0          57m     10.244.3.9    rag-ha-worker          <none>           <none>
+default              csi-hostpathplugin-s9kt8                         5/5     Running     0          57m     10.244.2.6    rag-ha-worker3         <none>           <none>
+default              csi-hostpathplugin-sxtrd                         5/5     Running     0          57m     10.244.1.7    rag-ha-worker2         <none>           <none>
+kube-system          coredns-6f6b679f8f-qgk5j                         1/1     Running     0          74m     10.244.0.3    rag-ha-control-plane   <none>           <none>
+kube-system          coredns-6f6b679f8f-xsdrj                         1/1     Running     0          74m     10.244.0.2    rag-ha-control-plane   <none>           <none>
+kube-system          etcd-rag-ha-control-plane                        1/1     Running     0          75m     172.19.0.5    rag-ha-control-plane   <none>           <none>
+kube-system          kindnet-8zht4                                    1/1     Running     0          74m     172.19.0.3    rag-ha-worker3         <none>           <none>
+kube-system          kindnet-92lb7                                    1/1     Running     0          74m     172.19.0.4    rag-ha-worker          <none>           <none>
+kube-system          kindnet-98w6d                                    1/1     Running     0          74m     172.19.0.5    rag-ha-control-plane   <none>           <none>
+kube-system          kindnet-vjc69                                    1/1     Running     0          74m     172.19.0.2    rag-ha-worker2         <none>           <none>
+kube-system          kube-apiserver-rag-ha-control-plane              1/1     Running     0          75m     172.19.0.5    rag-ha-control-plane   <none>           <none>
+kube-system          kube-controller-manager-rag-ha-control-plane     1/1     Running     0          75m     172.19.0.5    rag-ha-control-plane   <none>           <none>
+kube-system          kube-proxy-5fnz9                                 1/1     Running     0          74m     172.19.0.2    rag-ha-worker2         <none>           <none>
+kube-system          kube-proxy-7wxrj                                 1/1     Running     0          74m     172.19.0.3    rag-ha-worker3         <none>           <none>
+kube-system          kube-proxy-svr8h                                 1/1     Running     0          74m     172.19.0.5    rag-ha-control-plane   <none>           <none>
+kube-system          kube-proxy-xgrj7                                 1/1     Running     0          74m     172.19.0.4    rag-ha-worker          <none>           <none>
+kube-system          kube-scheduler-rag-ha-control-plane              1/1     Running     0          75m     172.19.0.5    rag-ha-control-plane   <none>           <none>
+kube-system          snapshot-controller-658d748465-tpwnz             1/1     Running     0          44m     10.244.3.11   rag-ha-worker          <none>           <none>
+local-path-storage   local-path-provisioner-ccc7bf7fc-kt47j           1/1     Running     0          74m     10.244.0.4    rag-ha-control-plane   <none>           <none>
+observability        grafana-5f585c9767-rwc5c                         1/1     Running     0          4m42s   10.244.3.20   rag-ha-worker          <none>           <none>
+observability        otel-collector-5c454f59f8-jdhth                  1/1     Running     0          38m     10.244.3.15   rag-ha-worker          <none>           <none>
+observability        prometheus-kube-state-metrics-7b9f54469c-826vf   1/1     Running     0          36m     10.244.3.16   rag-ha-worker          <none>           <none>
+observability        prometheus-server-7fff9977c8-2qx6r               1/1     Running     0          36m     10.244.1.10   rag-ha-worker2         <none>           <none>
+observability        tempo-f8f9dd5dd-rw8qc                            1/1     Running     0          38m     10.244.1.9    rag-ha-worker2         <none>           <none>
+qdrant               qdrant-0                                         1/1     Running     0          4m38s   10.244.2.16   rag-ha-worker3         <none>           <none>
+qdrant               qdrant-1                                         1/1     Running     0          43m     10.244.3.14   rag-ha-worker          <none>           <none>
+qdrant               qdrant-2                                         1/1     Running     0          43m     10.244.1.8    rag-ha-worker2         <none>           <none>
+rag                  embedding-6869dcbbb9-478kp                       1/1     Running     0          21s     10.244.1.27   rag-ha-worker2         <none>           <none>
+rag                  embedding-6869dcbbb9-grc5g                       1/1     Running     0          27s     10.244.2.18   rag-ha-worker3         <none>           <none>
+rag                  k6-e2e-bench-binary-98427                        0/1     Completed   0          8m      10.244.1.23   rag-ha-worker2         <none>           <none>
+rag                  k6-e2e-bench-float32-d55hd                       0/1     Completed   0          8m12s   10.244.1.21   rag-ha-worker2         <none>           <none>
+rag                  k6-e2e-bench-scalar-2wjfq                        0/1     Completed   0          8m6s    10.244.1.22   rag-ha-worker2         <none>           <none>
+rag                  k6-ingest-lj7b7                                  0/1     Completed   0          11m     10.244.1.15   rag-ha-worker2         <none>           <none>
+rag                  k6-query-text-kzs5g                              0/1     Completed   0          10m     10.244.1.17   rag-ha-worker2         <none>           <none>
+rag                  k6-query-vector-g75kg                            0/1     Completed   0          10m     10.244.1.16   rag-ha-worker2         <none>           <none>
+rag                  k6-resilient-csp5m                               0/1     Error       0          5m3s    10.244.1.25   rag-ha-worker2         <none>           <none>
+rag                  k6-vec-bench-binary-c6wvn                        0/1     Completed   0          8m17s   10.244.1.20   rag-ha-worker2         <none>           <none>
+rag                  k6-vec-bench-float32-4pvtb                       0/1     Completed   0          8m24s   10.244.1.18   rag-ha-worker2         <none>           <none>
+rag                  k6-vec-bench-scalar-2h4vw                        0/1     Completed   0          8m20s   10.244.1.19   rag-ha-worker2         <none>           <none>
+rag                  rag-api-7dbdcdbb9-56rzm                          1/1     Running     0          19s     10.244.3.22   rag-ha-worker          <none>           <none>
+rag                  rag-api-7dbdcdbb9-tkxvs                          1/1     Running     0          13s     10.244.1.28   rag-ha-worker2         <none>           <none>
+
+# qdrant pods @ before
+NAME       READY   STATUS    RESTARTS   AGE     IP            NODE             NOMINATED NODE   READINESS GATES
+qdrant-0   1/1     Running   0          4m38s   10.244.2.16   rag-ha-worker3   <none>           <none>
+qdrant-1   1/1     Running   0          43m     10.244.3.14   rag-ha-worker    <none>           <none>
+qdrant-2   1/1     Running   0          43m     10.244.1.8    rag-ha-worker2   <none>           <none>
+
+# pdb @ before
+NAME     MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+qdrant   N/A             1                 1                     43m
+
+# events @ before
+rag             21s         Normal    ScalingReplicaSet       deployment/rag-api                                    Scaled down replica set rag-api-5bd5df6f6b to 1 from 2
+rag             21s         Normal    Scheduled               pod/rag-api-594b767f4f-pq7rw                          Successfully assigned rag/rag-api-594b767f4f-pq7rw to rag-ha-worker
+rag             21s         Normal    Pulled                  pod/rag-api-594b767f4f-pq7rw                          Container image "rag-api:0.1.0" already present on machine
+rag             21s         Normal    Created                 pod/rag-api-594b767f4f-pq7rw                          Created container rag-api
+rag             21s         Normal    Killing                 pod/embedding-56657df794-4g8x7                        Stopping container embedding
+rag             21s         Normal    SuccessfulCreate        replicaset/rag-api-594b767f4f                         Created pod: rag-api-594b767f4f-pq7rw
+rag             21s         Normal    Killing                 pod/rag-api-5bd5df6f6b-f2zgm                          Stopping container rag-api
+rag             21s         Normal    ScalingReplicaSet       deployment/embedding                                  Scaled up replica set embedding-6869dcbbb9 to 2 from 1
+rag             21s         Normal    SuccessfulCreate        replicaset/embedding-6869dcbbb9                       Created pod: embedding-6869dcbbb9-478kp
+rag             21s         Normal    SuccessfulDelete        replicaset/rag-api-5bd5df6f6b                         Deleted pod: rag-api-5bd5df6f6b-f2zgm
+rag             21s         Normal    SuccessfulDelete        replicaset/embedding-56657df794                       Deleted pod: embedding-56657df794-4g8x7
+rag             21s         Normal    Started                 pod/embedding-6869dcbbb9-478kp                        Started container embedding
+rag             21s         Normal    Scheduled               pod/embedding-6869dcbbb9-478kp                        Successfully assigned rag/embedding-6869dcbbb9-478kp to rag-ha-worker2
+rag             21s         Normal    Pulled                  pod/embedding-6869dcbbb9-478kp                        Container image "rag-embed:0.1.0" already present on machine
+rag             21s         Normal    Created                 pod/embedding-6869dcbbb9-478kp                        Created container embedding
+rag             19s         Normal    SuccessfulDelete        replicaset/rag-api-594b767f4f                         Deleted pod: rag-api-594b767f4f-pq7rw
+rag             19s         Normal    ScalingReplicaSet       deployment/rag-api                                    Scaled up replica set rag-api-7dbdcdbb9 to 1 from 0
+rag             19s         Normal    ScalingReplicaSet       deployment/rag-api                                    Scaled down replica set rag-api-594b767f4f to 1 from 2
+rag             19s         Normal    Killing                 pod/rag-api-594b767f4f-pq7rw                          Stopping container rag-api
+rag             18s         Normal    Pulled                  pod/rag-api-7dbdcdbb9-56rzm                           Container image "rag-api:0.1.0" already present on machine
+rag             18s         Normal    Started                 pod/rag-api-7dbdcdbb9-56rzm                           Started container rag-api
+rag             18s         Normal    SuccessfulCreate        replicaset/rag-api-7dbdcdbb9                          Created pod: rag-api-7dbdcdbb9-56rzm
+rag             18s         Normal    Scheduled               pod/rag-api-7dbdcdbb9-56rzm                           Successfully assigned rag/rag-api-7dbdcdbb9-56rzm to rag-ha-worker
+rag             18s         Normal    Created                 pod/rag-api-7dbdcdbb9-56rzm                           Created container rag-api
+rag             16s         Normal    Killing                 pod/embedding-56657df794-ffpc4                        Stopping container embedding
+qdrant          16s         Warning   Unhealthy               pod/qdrant-0                                          Readiness probe failed: HTTP probe failed with statuscode: 503
+rag             16s         Normal    ScalingReplicaSet       deployment/embedding                                  Scaled down replica set embedding-56657df794 to 0 from 1
+rag             16s         Normal    SuccessfulDelete        replicaset/embedding-56657df794                       Deleted pod: embedding-56657df794-ffpc4
+rag             13s         Normal    ScalingReplicaSet       deployment/rag-api                                    Scaled up replica set rag-api-7dbdcdbb9 to 2 from 1
+rag             13s         Normal    SuccessfulCreate        replicaset/rag-api-7dbdcdbb9                          Created pod: rag-api-7dbdcdbb9-tkxvs
+rag             13s         Normal    Killing                 pod/rag-api-5bd5df6f6b-vpvxx                          Stopping container rag-api
+rag             13s         Normal    Scheduled               pod/rag-api-7dbdcdbb9-tkxvs                           Successfully assigned rag/rag-api-7dbdcdbb9-tkxvs to rag-ha-worker2
+rag             13s         Normal    ScalingReplicaSet       deployment/rag-api                                    Scaled down replica set rag-api-5bd5df6f6b to 0 from 1
+rag             13s         Normal    SuccessfulDelete        replicaset/rag-api-5bd5df6f6b                         Deleted pod: rag-api-5bd5df6f6b-vpvxx
+rag             12s         Normal    Pulled                  pod/rag-api-7dbdcdbb9-tkxvs                           Container image "rag-api:0.1.0" already present on machine
+rag             12s         Normal    Started                 pod/rag-api-7dbdcdbb9-tkxvs                           Started container rag-api
+rag             12s         Normal    Created                 pod/rag-api-7dbdcdbb9-tkxvs                           Created container rag-api
+rag             8s          Normal    Killing                 pod/rag-api-594b767f4f-f5cjm                          Stopping container rag-api
+rag             8s          Normal    SuccessfulDelete        replicaset/rag-api-594b767f4f                         Deleted pod: rag-api-594b767f4f-f5cjm
+rag             8s          Normal    ScalingReplicaSet       deployment/rag-api                                    Scaled down replica set rag-api-594b767f4f to 0 from 1

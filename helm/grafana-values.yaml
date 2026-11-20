@@ -1,0 +1,72 @@
+# grafana/grafana 8.6.2, image pinned to grafana/grafana:11.3.1
+# Same credentials as every other local POC: admin / admin (documented in the README).
+adminUser: admin
+adminPassword: admin
+
+image:
+  repository: grafana/grafana
+  tag: 11.3.1
+  pullPolicy: IfNotPresent
+
+persistence:
+  enabled: false
+
+resources:
+  requests: {cpu: 50m, memory: 192Mi}
+  limits: {memory: 640Mi}
+
+service:
+  type: ClusterIP
+  port: 80
+
+datasources:
+  datasources.yaml:
+    apiVersion: 1
+    datasources:
+      - name: Prometheus
+        uid: prometheus
+        type: prometheus
+        access: proxy
+        url: http://prometheus-server.observability.svc.cluster.local
+        isDefault: true
+        jsonData:
+          timeInterval: 10s
+          httpMethod: POST
+      - name: Tempo
+        uid: tempo
+        type: tempo
+        access: proxy
+        url: http://tempo.observability.svc.cluster.local:3200
+        jsonData:
+          tracesToMetrics:
+            datasourceUid: prometheus
+          nodeGraph:
+            enabled: true
+          serviceMap:
+            datasourceUid: prometheus
+
+dashboardProviders:
+  dashboardproviders.yaml:
+    apiVersion: 1
+    providers:
+      - name: default
+        orgId: 1
+        folder: "RAG platform"
+        type: file
+        disableDeletion: false
+        editable: true
+        options:
+          path: /var/lib/grafana/dashboards/default
+
+# Filled by scripts/dashboards.sh from manifests/grafana/dashboards/*.json
+dashboardsConfigMaps:
+  default: grafana-dashboards
+
+grafana.ini:
+  analytics:
+    reporting_enabled: false
+    check_for_updates: false
+  log:
+    level: warn
+  unified_alerting:
+    enabled: false

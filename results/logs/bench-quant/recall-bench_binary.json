@@ -1,0 +1,1 @@
+{"target": "bench_binary", "ref": "bench_float32", "k": 10, "queries": 10, "recall_at_k": 0.98, "recall_min": 0.8, "latency_ms_p50": 2.172, "latency_ms_p95": 2.841}

@@ -1,0 +1,57 @@
+Name:                        k6-resilient
+Namespace:                   rag
+Selector:                    batch.kubernetes.io/controller-uid=5b527408-70ce-4223-a56b-9c31708b6b13
+Labels:                      app=k6
+                             scenario=node-drain
+Annotations:                 <none>
+Parallelism:                 1
+Completions:                 1
+Completion Mode:             NonIndexed
+Suspend:                     false
+Backoff Limit:               0
+TTL Seconds After Finished:  7200
+Start Time:                  Fri, 20 Nov 2026 15:20:55 +0530
+Pods Statuses:               0 Active (0 Ready) / 0 Succeeded / 1 Failed
+Pod Template:
+  Labels:  app=k6
+           batch.kubernetes.io/controller-uid=5b527408-70ce-4223-a56b-9c31708b6b13
+           batch.kubernetes.io/job-name=k6-resilient
+           controller-uid=5b527408-70ce-4223-a56b-9c31708b6b13
+           job-name=k6-resilient
+           scenario=node-drain
+  Containers:
+   k6:
+    Image:      grafana/k6:0.54.0
+    Port:       <none>
+    Host Port:  <none>
+    Args:
+      run
+      --quiet
+      --no-color
+      /scripts/resilience.js
+    Limits:
+      cpu:     1
+      memory:  512Mi
+    Requests:
+      cpu:     200m
+      memory:  128Mi
+    Environment:
+      API_URL:        http://rag-api.rag.svc.cluster.local:8080
+      EMBEDDING_URL:  http://embedding.rag.svc.cluster.local:8080
+      DURATION:       150s
+      RATE:           20
+      VUS:            10
+    Mounts:
+      /scripts from scripts (rw)
+  Volumes:
+   scripts:
+    Type:          ConfigMap (a volume populated by a ConfigMap)
+    Name:          k6-scripts
+    Optional:      false
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Events:
+  Type     Reason                Age    From            Message
+  ----     ------                ----   ----            -------
+  Normal   SuccessfulCreate      3m57s  job-controller  Created pod: k6-resilient-csp5m
+  Warning  BackoffLimitExceeded  83s    job-controller  Job has reached the specified backoff limit

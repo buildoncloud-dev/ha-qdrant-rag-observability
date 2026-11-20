@@ -1,0 +1,49 @@
+flowchart TB
+    subgraph client["Load & fault injection (host)"]
+        k6["k6 Jobs<br/>ingest · query · resilience"]
+        harness["scripts/scenarios/*.sh<br/>kill · drain · snapshot"]
+    end
+
+    subgraph rag["namespace: rag"]
+        api["rag-api (2 replicas)<br/>/v1/ingest /v1/search /v1/answer<br/>OTel spans + Prometheus metrics"]
+        emb["embedding (2 replicas)<br/>ONNX MiniLM-L6-v2 · 384d · CPU"]
+    end
+
+    subgraph qd["namespace: qdrant (Raft, 3 voters)"]
+        q0["qdrant-0<br/>shards 3 · repl 2"]
+        q1["qdrant-1<br/>shards 3 · repl 2"]
+        q2["qdrant-2<br/>shards 3 · repl 2"]
+    end
+
+    subgraph obs["namespace: observability"]
+        col["OTel collector<br/>OTLP → traces"]
+        tempo["Tempo<br/>trace store (6h)"]
+        prom["Prometheus<br/>scrape + rules (6h)"]
+        graf["Grafana<br/>4 dashboards + Tempo DS"]
+    end
+
+    subgraph storage["CSI: hostpath DaemonSet per node"]
+        vol[("PVC: vectors mmap<br/>quantized on-disk")]
+        snap[("PVC: snapshots<br/>→ VolumeSnapshot")]
+        sc["snapshot-controller<br/>+ csi-snapshotter"]
+    end
+
+    k6 -->|HTTP| api
+    harness -.->|kubectl| qd
+    api -->|"/embed (batch)"| emb
+    api -->|"REST 6333<br/>query/upsert"| q0
+    api --> q1
+    api --> q2
+    q0 <-->|"Raft 6335<br/>consensus"| q1
+    q1 <--> q2
+    q0 --- vol
+    q0 --- snap
+    sc --- snap
+    api -->|"OTLP/HTTP 4318"| col
+    emb -->|"OTLP/HTTP 4318"| col
+    col -->|"OTLP/gRPC 4317"| tempo
+    prom -->|"scrape /metrics"| api
+    prom -->|"scrape /metrics"| emb
+    prom -->|"scrape /metrics"| q0
+    graf --> prom
+    graf --> tempo

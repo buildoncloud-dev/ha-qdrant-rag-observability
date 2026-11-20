@@ -1,0 +1,7 @@
+mounted snapshot volume:
+total 15368
+-rw-rw---- 1 1000 10001 7862272 Nov 20 10:09 dr_demo-5530179633483417-2026-11-20-10-09-52-0.snapshot
+-rw-rw-r-- 1 1000 10001      64 Nov 20 10:09 dr_demo-5530179633483417-2026-11-20-10-09-52-0.snapshot.checksum
+-rw-rw---- 1 1000 10001 7862272 Nov 20 10:14 dr_demo-5530179633483417-2026-11-20-10-14-26-1.snapshot
+-rw-rw-r-- 1 1000 10001      64 Nov 20 10:14 dr_demo-5530179633483417-2026-11-20-10-14-26-1.snapshot.checksum
+{"restored": "dr_demo_restored", "result": true}

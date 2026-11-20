@@ -1,0 +1,78 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: rag-api
+  namespace: rag
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rag-api
+  namespace: rag
+  labels: {app: rag-api, app.kubernetes.io/name: rag-api, app.kubernetes.io/part-of: rag}
+spec:
+  replicas: 2
+  revisionHistoryLimit: 2
+  selector:
+    matchLabels: {app: rag-api}
+  strategy:
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  template:
+    metadata:
+      labels: {app: rag-api, app.kubernetes.io/name: rag-api, app.kubernetes.io/part-of: rag}
+    spec:
+      serviceAccountName: rag-api
+      # graceful endpoint removal: preStop gives kube-proxy time to drop the endpoint
+      # while the pod still serves, and the grace period covers in-flight requests.
+      terminationGracePeriodSeconds: 30
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector: {matchLabels: {app: rag-api}}
+      containers:
+        - name: rag-api
+          image: rag-api:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - {name: http, containerPort: 8080}
+          env:
+            - {name: QDRANT_URL, value: "http://qdrant.qdrant.svc.cluster.local:6333"}
+            - {name: EMBEDDING_URL, value: "http://embedding.rag.svc.cluster.local:8080"}
+            - {name: OTEL_EXPORTER_OTLP_ENDPOINT, value: "http://otel-collector.observability.svc.cluster.local:4318"}
+            - {name: RECALL_PROXY_REF, value: "bench_float32"}
+            - {name: RECALL_PROXY_SAMPLE_EVERY, value: "20"}
+            - {name: LLM_LATENCY_MS, value: "40"}
+            - {name: TOP_K, value: "10"}
+            # bound every upstream call: 4s x (1+2 retries) stays under the 20s client timeout
+            - {name: HTTP_TIMEOUT_S, value: "4"}
+            - {name: QDRANT_RETRIES, value: "2"}
+            - {name: APP_VERSION, value: "0.1.0"}
+          resources:
+            requests: {cpu: 150m, memory: 256Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          lifecycle:
+            preStop:
+              exec: {command: ["sh", "-c", "sleep 5"]}
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            initialDelaySeconds: 15
+            periodSeconds: 15
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rag-api
+  namespace: rag
+  labels: {app: rag-api}
+spec:
+  selector: {app: rag-api}
+  ports:
+    - {name: http, port: 8080, targetPort: http}

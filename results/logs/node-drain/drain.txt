@@ -1,0 +1,7 @@
+node/rag-ha-worker3 cordoned
+Warning: ignoring DaemonSet-managed Pods: default/csi-hostpathplugin-s9kt8, kube-system/kindnet-8zht4, kube-system/kube-proxy-7wxrj
+evicting pod rag/embedding-6869dcbbb9-grc5g
+evicting pod qdrant/qdrant-0
+pod/qdrant-0 evicted
+pod/embedding-6869dcbbb9-grc5g evicted
+node/rag-ha-worker3 drained

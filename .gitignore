@@ -1,0 +1,17 @@
+# local state and caches
+.cache/
+.venv/
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# evidence: keep the generated summary/metrics/charts, drop raw logs and transcripts
+results/logs/*.log
+results/terminal/*
+!results/terminal/.gitkeep
+
+# OS noise
+.DS_Store
+Thumbs.db

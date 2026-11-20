@@ -1,0 +1,95 @@
+# prometheus-community/prometheus 27.9.0, image pinned to prom/prometheus:v3.0.1
+# Server-only install: no operator, no CRDs, no alertmanager, no node-exporter
+# (capacity/HA signals come from kube-state-metrics + the pods themselves).
+alertmanager:
+  enabled: false
+prometheus-pushgateway:
+  enabled: false
+prometheus-node-exporter:
+  enabled: false
+kube-state-metrics:
+  enabled: true
+  resources:
+    requests: {cpu: 20m, memory: 64Mi}
+    limits: {memory: 192Mi}
+configmapReload:
+  prometheus:
+    enabled: false
+
+server:
+  image:
+    repository: prom/prometheus
+    tag: v3.0.1
+  retention: 6h
+  persistentVolume:
+    enabled: false
+  resources:
+    requests: {cpu: 150m, memory: 448Mi}
+    limits: {memory: 1200Mi}
+  global:
+    scrape_interval: 10s
+    evaluation_interval: 15s
+  # keep the startup fast: no rule files to load
+  extraFlags:
+    - web.enable-lifecycle
+
+# Pod-level discovery: no ServiceMonitor/operator needed, and it works identically
+# if the collector or Qdrant is rescheduled to another node.
+extraScrapeConfigs: |
+  - job_name: qdrant
+    kubernetes_sd_configs:
+      - role: pod
+        namespaces: {names: [qdrant]}
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_pod_label_app]
+        regex: qdrant
+        action: keep
+      - source_labels: [__meta_kubernetes_pod_ip]
+        target_label: __address__
+        replacement: ${1}:6333
+      - source_labels: [__meta_kubernetes_pod_name]
+        target_label: pod
+      - source_labels: [__meta_kubernetes_namespace]
+        target_label: namespace
+
+  - job_name: rag-api
+    kubernetes_sd_configs:
+      - role: pod
+        namespaces: {names: [rag]}
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_pod_label_app]
+        regex: rag-api
+        action: keep
+      - source_labels: [__meta_kubernetes_pod_ip]
+        target_label: __address__
+        replacement: ${1}:8080
+      - source_labels: [__meta_kubernetes_pod_name]
+        target_label: pod
+
+  - job_name: embedding
+    kubernetes_sd_configs:
+      - role: pod
+        namespaces: {names: [rag]}
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_pod_label_app]
+        regex: embedding
+        action: keep
+      - source_labels: [__meta_kubernetes_pod_ip]
+        target_label: __address__
+        replacement: ${1}:8080
+      - source_labels: [__meta_kubernetes_pod_name]
+        target_label: pod
+
+  - job_name: otel-collector
+    kubernetes_sd_configs:
+      - role: pod
+        namespaces: {names: [observability]}
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_pod_label_app]
+        regex: otel-collector
+        action: keep
+      - source_labels: [__meta_kubernetes_pod_ip]
+        target_label: __address__
+        replacement: ${1}:8889
+      - source_labels: [__meta_kubernetes_pod_name]
+        target_label: pod
