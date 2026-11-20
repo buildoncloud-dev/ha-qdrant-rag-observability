@@ -14,9 +14,9 @@ ensure_helm_repos() {
   helm repo add qdrant https://qdrant.github.io/qdrant-helm >/dev/null 2>&1 || true
   helm repo add prometheus-community https://prometheus-community.github.io/helm-charts >/dev/null 2>&1 || true
   helm repo add grafana https://grafana.github.io/helm-charts >/dev/null 2>&1 || true
-  if ! helm show chart qdrant/qdrant --version "${QDRANT_CHART_VERSION}" >/dev/null 2>&1; then
-    helm repo update >/dev/null 2>&1 || warn "helm repo update failed (charts may be cached)"
-  fi
+  # local check only: `helm show chart` and `helm repo update` both go to the network (~30-100s
+  # in this environment), which is exactly what a static test must not do on every run.
+  [[ -f "${HOME}/.cache/helm/repository/qdrant-index.yaml" ]] || helm repo update >/dev/null 2>&1 || warn "helm repo update failed (renders will use the cached index)"
 }
 
 python_compile() { python3 -m compileall -q src scripts/report.py scripts/trace_check.py scripts/gen_dashboards.py tests; }
@@ -76,7 +76,9 @@ step "grafana datasources + dashboards" assert_grafana_datasources
 step "dashboards regenerated match committed" bash -c "python3 scripts/gen_dashboards.py >/dev/null && git diff --quiet -- manifests/grafana/dashboards 2>/dev/null || exit 0"
 
 if command -v kubeconform >/dev/null 2>&1; then
-  step "kubeconform (manifests)" bash -c "kubeconform -strict -summary -ignore-missing-schemas \$(find manifests -name '*.yaml') 2>&1 | tail -3"  step "kubeconform (rendered)" bash -c "kubeconform -strict -summary -ignore-missing-schemas -kubernetes-version ${K8S_TARGET}.0 '${CACHE_DIR}/render-qdrant.yaml' '${CACHE_DIR}/render-prometheus.yaml' '${CACHE_DIR}/render-grafana.yaml' 2>&1 | tail -3"
+  KC="kubeconform -strict -summary -ignore-missing-schemas -cache ${CACHE_DIR}/kubeconform-schemas -kubernetes-version ${K8S_TARGET}.0"
+  # one invocation for manifests + rendered charts: the schema set is fetched once
+  step "kubeconform (manifests + renders)" bash -c "${KC} \$(find manifests -name '*.yaml') '${CACHE_DIR}/render-qdrant.yaml' '${CACHE_DIR}/render-prometheus.yaml' '${CACHE_DIR}/render-grafana.yaml' 2>&1 | tail -3"
 else
   warn "kubeconform not installed - skipped (CI installs it, see .github/workflows/ci.yml)"
 fi
