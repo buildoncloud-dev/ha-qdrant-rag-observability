@@ -1,6 +1,6 @@
-  rag-api    rag.answer          37.99 ms
-  rag-api    rag.search          10.25 ms
-  rag-api    embed                5.80 ms
-  rag-embed  embed.batch          2.48 ms
-  rag-api    qdrant.search        4.31 ms
-  rag-api    generate            27.61 ms
+  rag-api    rag.answer          48.98 ms
+  rag-api    rag.search          10.35 ms
+  rag-api    embed                5.67 ms
+  rag-embed  embed.batch          2.49 ms
+  rag-api    qdrant.search        4.56 ms
+  rag-api    generate            38.49 ms

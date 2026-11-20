@@ -14,3 +14,9 @@
 {"scenario":"node-drain","status":"PASS","duration_ms":190897,"started_at":"2026-11-20T11:20:54Z","assertions_passed":8,"assertions_failed":0,"reason":""}
 {"scenario":"snapshot-restore","status":"PASS","duration_ms":22291,"started_at":"2026-11-20T11:24:07Z","assertions_passed":10,"assertions_failed":0,"reason":""}
 {"scenario":"bench-quant","status":"PASS","duration_ms":67423,"started_at":"2026-11-20T11:27:38Z","assertions_passed":3,"assertions_failed":0,"reason":""}
+{"scenario":"smoke","status":"PASS","duration_ms":12161,"started_at":"2026-11-20T11:43:59Z","assertions_passed":28,"assertions_failed":0,"reason":""}
+{"scenario":"ingest-load","status":"PASS","duration_ms":256870,"started_at":"2026-11-20T11:44:12Z","assertions_passed":8,"assertions_failed":0,"reason":""}
+{"scenario":"bench-quant","status":"PASS","duration_ms":68447,"started_at":"2026-11-20T11:48:30Z","assertions_passed":3,"assertions_failed":0,"reason":""}
+{"scenario":"pod-kill","status":"PASS","duration_ms":118272,"started_at":"2026-11-20T11:49:41Z","assertions_passed":8,"assertions_failed":0,"reason":""}
+{"scenario":"node-drain","status":"PASS","duration_ms":194932,"started_at":"2026-11-20T11:51:40Z","assertions_passed":8,"assertions_failed":0,"reason":""}
+{"scenario":"snapshot-restore","status":"PASS","duration_ms":17003,"started_at":"2026-11-20T11:54:57Z","assertions_passed":10,"assertions_failed":0,"reason":""}

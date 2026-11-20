@@ -5,7 +5,7 @@ metadata:
   annotations:
     kubectl.kubernetes.io/last-applied-configuration: |
       {"apiVersion":"snapshot.storage.k8s.io/v1","kind":"VolumeSnapshot","metadata":{"annotations":{},"labels":{"app.kubernetes.io/part-of":"ha-qdrant-rag-observability"},"name":"qdrant-snap-dr-demo","namespace":"qdrant"},"spec":{"source":{"persistentVolumeClaimName":"qdrant-snapshots-qdrant-2"},"volumeSnapshotClassName":"qdrant-ssd-snap"}}
-  creationTimestamp: "2026-11-20T11:24:17Z"
+  creationTimestamp: "2026-11-20T11:55:04Z"
   finalizers:
   - snapshot.storage.kubernetes.io/volumesnapshot-as-source-protection
   generation: 1
@@ -13,15 +13,15 @@ metadata:
     app.kubernetes.io/part-of: ha-qdrant-rag-observability
   name: qdrant-snap-dr-demo
   namespace: qdrant
-  resourceVersion: "8839"
-  uid: 5c53ca9d-e0b3-4f6a-8df8-d693f8e80616
+  resourceVersion: "12836"
+  uid: bf39c3d3-63af-4cce-97cb-7532b283433c
 spec:
   source:
     persistentVolumeClaimName: qdrant-snapshots-qdrant-2
   volumeSnapshotClassName: qdrant-ssd-snap
 status:
-  boundVolumeSnapshotContentName: snapcontent-5c53ca9d-e0b3-4f6a-8df8-d693f8e80616
-  creationTime: "2026-11-20T11:24:17Z"
+  boundVolumeSnapshotContentName: snapcontent-bf39c3d3-63af-4cce-97cb-7532b283433c
+  creationTime: "2026-11-20T11:55:04Z"
   readyToUse: true
   restoreSize: 2Gi
 # VolumeSnapshotContent
@@ -77,15 +77,15 @@ metadata:
     volume.beta.kubernetes.io/storage-provisioner: hostpath.csi.k8s.io
     volume.kubernetes.io/selected-node: rag-ha-worker3
     volume.kubernetes.io/storage-provisioner: hostpath.csi.k8s.io
-  creationTimestamp: "2026-11-20T11:24:21Z"
+  creationTimestamp: "2026-11-20T11:55:07Z"
   finalizers:
   - kubernetes.io/pvc-protection
   labels:
     app.kubernetes.io/part-of: ha-qdrant-rag-observability
   name: qdrant-restored
   namespace: qdrant
-  resourceVersion: "8866"
-  uid: 4b6a4338-2023-46d9-ba4b-7a5d424b0bfc
+  resourceVersion: "12859"
+  uid: 4e29738a-f9e2-4324-9706-25c1eaa355b5
 spec:
   accessModes:
   - ReadWriteOnce
@@ -102,7 +102,7 @@ spec:
       storage: 2Gi
   storageClassName: qdrant-ssd
   volumeMode: Filesystem
-  volumeName: pvc-4b6a4338-2023-46d9-ba4b-7a5d424b0bfc
+  volumeName: pvc-4e29738a-f9e2-4324-9706-25c1eaa355b5
 status:
   accessModes:
   - ReadWriteOnce

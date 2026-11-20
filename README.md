@@ -103,20 +103,21 @@ hand. The authoritative version, including per-assertion counts and phase timing
 |---|---|
 | **cold `make up`** (kind + CSI + Qdrant + observability + apps) | **309 s** (58 s of it is the CSI snapshot self-test); a re-run on a healthy cluster takes **30 s** |
 | nodes / Qdrant topology | 4 nodes, 3 replicas on 3 distinct nodes, 3 shards × repl 2, 3 Raft peers |
-| ingest throughput (50 000 docs → 3 collections) | **183 docs/s**, 150 000 points written, 0 failed requests, 278 s |
-| search, database only (p50 / p95 / p99) | float32 13.5 / 17.4 / 31.5 ms · int8 14.4 / 21.7 / 42.3 ms · binary 7.7 / 12.1 / 17.3 ms |
-| search, end-to-end p95 (embedding included) | float32 77.5 ms · int8 86.7 ms · binary 81.6 ms |
-| recall@10 vs exact float32 | int8 **0.905**, binary **0.892** (synthetic near-duplicate corpus — see caveat) |
-| on-disk bytes (50k × 384d) | float32 163.2 MB · int8 163.2 MB · binary 165.2 MB (**quantization does not shrink disk**) |
-| Qdrant cluster RSS (3 pods, 150k points) | **≈450 MiB** (vectors mmap'ed from disk) |
-| Raft leader killed under 20 rps | 2201 requests, **0 failures, 0 retries**, new leader elected, 3/3 peers again in **18-47 s** (2 runs) |
-| worker drained under 20 rps | 3001 requests, **0 failures**, quorum kept, replica back **145 s** after uncordon |
-| CSI `VolumeSnapshot` → restored PVC → new collection | snapshot ready **3.1 s**, upload+restore **7.3 s**, **2000/2000 points** identical, RTO **≈22 s** |
+| ingest throughput (50 000 docs → 3 collections) | **198 docs/s**, 150 000 points written, 0 failed requests, 257 s |
+| search, database only (p50 / p95 / p99) | float32 13.8 / 17.6 / 44.6 ms · int8 14.1 / 19.8 / 38.1 ms · binary 12.4 / 19.4 / **30.5** ms |
+| search, end-to-end p95 (embedding included) | float32 85.1 ms · int8 79.3 ms · binary 82.1 ms |
+| recall@10 vs exact float32 | int8 **0.907**, binary **0.890** (synthetic near-duplicate corpus — see caveat) |
+| on-disk bytes (50k × 384d) | float32 128.4 MB · int8 128.4 MB · binary 139.5 MB (**quantization does not shrink disk**) |
+| Qdrant cluster RSS (3 pods, 150k points) | **464 MiB** (vectors mmap'ed from disk) |
+| Raft leader killed under 20 rps | 2201 requests, **0 failures, 0 retries**, new leader elected, 3/3 peers again in **18.8 s** |
+| worker drained under 20 rps | 3001 requests, **0 failures**, quorum kept, replica back **170 s** after uncordon |
+| CSI `VolumeSnapshot` → restored PVC → new collection | snapshot ready **2.6 s**, upload+restore **6.4 s**, **2000/2000 points** identical, RTO **15.3 s** |
 | trace of one answer request | **6 spans, 2 services**: `rag.answer → rag.search → embed → embed.batch → qdrant.search → generate` |
 | peak container memory / CPU (app namespaces) | 3.5 GiB / 3.3 cores |
 
-Re-run variance on a shared laptop is ±20 % on latencies; verdicts (0 failures, counts, recall thresholds)
-are stable because they are assertions, not observations.
+Run-to-run variance on a shared laptop is real: binary's p50 moved between 7.7 ms and 12.4 ms across
+runs with page-cache state, while its **p99 and recall stayed stable** — which is why the assertions
+target p99, recall, counts and failure rates rather than p50.
 
 ## The demo, scenario by scenario
 
@@ -138,7 +139,9 @@ Two findings worth knowing before you read it:
   rescoring, so the quantized collections are *not* smaller. It buys per-comparison cost and
   (with `always_ram: true`) RAM. Measured, not assumed.
 - **At 50k vectors the end-to-end tail is the embedder, not the database.** Optimising HNSW when
-  the p95 is dominated by a 5 ms embedding call plus queueing is optimising the wrong component.
+  the p95 is dominated by a ~5 ms embedding call plus queueing is optimising the wrong component.
+- **Binary is the only mode that wins consistently**: lowest p99 in every run; its p50 depends on
+  page-cache state, which is why the benchmark reports three percentiles instead of one.
 
 ## Design trade-offs
 

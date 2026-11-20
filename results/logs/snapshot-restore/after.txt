@@ -1,95 +1,95 @@
-# kubectl get pods -A @ after 2026-11-20T11:24:29Z
-NAMESPACE            NAME                                             READY   STATUS      RESTARTS   AGE     IP            NODE                   NOMINATED NODE   READINESS GATES
-default              csi-hostpathplugin-2lfnk                         5/5     Running     0          54m     10.244.2.2    rag-ha-worker          <none>           <none>
-default              csi-hostpathplugin-4xfp4                         5/5     Running     0          54m     10.244.1.2    rag-ha-worker2         <none>           <none>
-default              csi-hostpathplugin-8ktwx                         5/5     Running     0          54m     10.244.3.3    rag-ha-worker3         <none>           <none>
-kube-system          coredns-6f6b679f8f-k7dss                         1/1     Running     0          56m     10.244.0.2    rag-ha-control-plane   <none>           <none>
-kube-system          coredns-6f6b679f8f-shjgj                         1/1     Running     0          56m     10.244.0.4    rag-ha-control-plane   <none>           <none>
-kube-system          etcd-rag-ha-control-plane                        1/1     Running     0          56m     172.19.0.4    rag-ha-control-plane   <none>           <none>
-kube-system          kindnet-gglkz                                    1/1     Running     0          55m     172.19.0.5    rag-ha-worker3         <none>           <none>
-kube-system          kindnet-rwq8t                                    1/1     Running     0          56m     172.19.0.4    rag-ha-control-plane   <none>           <none>
-kube-system          kindnet-wgqp9                                    1/1     Running     0          55m     172.19.0.2    rag-ha-worker2         <none>           <none>
-kube-system          kindnet-xlh8f                                    1/1     Running     0          55m     172.19.0.3    rag-ha-worker          <none>           <none>
-kube-system          kube-apiserver-rag-ha-control-plane              1/1     Running     0          56m     172.19.0.4    rag-ha-control-plane   <none>           <none>
-kube-system          kube-controller-manager-rag-ha-control-plane     1/1     Running     0          56m     172.19.0.4    rag-ha-control-plane   <none>           <none>
-kube-system          kube-proxy-bdj2d                                 1/1     Running     0          56m     172.19.0.4    rag-ha-control-plane   <none>           <none>
-kube-system          kube-proxy-c6hwx                                 1/1     Running     0          55m     172.19.0.2    rag-ha-worker2         <none>           <none>
-kube-system          kube-proxy-swdrs                                 1/1     Running     0          55m     172.19.0.5    rag-ha-worker3         <none>           <none>
-kube-system          kube-proxy-vrhgf                                 1/1     Running     0          55m     172.19.0.3    rag-ha-worker          <none>           <none>
-kube-system          kube-scheduler-rag-ha-control-plane              1/1     Running     0          56m     172.19.0.4    rag-ha-control-plane   <none>           <none>
-kube-system          snapshot-controller-7584778fb-zrbcv              1/1     Running     0          55m     10.244.3.2    rag-ha-worker3         <none>           <none>
-local-path-storage   local-path-provisioner-ccc7bf7fc-f66rp           1/1     Running     0          56m     10.244.0.3    rag-ha-control-plane   <none>           <none>
-observability        grafana-5f585c9767-82q8m                         1/1     Running     0          3m12s   10.244.2.41   rag-ha-worker          <none>           <none>
-observability        otel-collector-5c454f59f8-xlmdx                  1/1     Running     0          53m     10.244.3.7    rag-ha-worker3         <none>           <none>
-observability        prometheus-kube-state-metrics-7b9f54469c-7jmd5   1/1     Running     0          38m     10.244.3.10   rag-ha-worker3         <none>           <none>
-observability        prometheus-server-7fff9977c8-9s5tc               1/1     Running     0          38m     10.244.3.11   rag-ha-worker3         <none>           <none>
-observability        tempo-f8f9dd5dd-t5zwm                            1/1     Running     0          3m12s   10.244.2.42   rag-ha-worker          <none>           <none>
-qdrant               qdrant-0                                         1/1     Running     0          38m     10.244.2.8    rag-ha-worker          <none>           <none>
-qdrant               qdrant-1                                         1/1     Running     0          3m8s    10.244.1.18   rag-ha-worker2         <none>           <none>
-qdrant               qdrant-2                                         1/1     Running     0          5m10s   10.244.3.14   rag-ha-worker3         <none>           <none>
-qdrant               restore-snapshot-rkhll                           0/1     Completed   0          8s      10.244.3.16   rag-ha-worker3         <none>           <none>
-rag                  embedding-6869dcbbb9-8j8lc                       1/1     Running     0          3m12s   10.244.2.40   rag-ha-worker          <none>           <none>
-rag                  embedding-6869dcbbb9-97xhm                       1/1     Running     0          51m     10.244.3.8    rag-ha-worker3         <none>           <none>
-rag                  k6-e2e-bench-binary-pqbdm                        0/1     Completed   0          5m53s   10.244.2.37   rag-ha-worker          <none>           <none>
-rag                  k6-e2e-bench-float32-hkc6d                       0/1     Completed   0          6m21s   10.244.2.35   rag-ha-worker          <none>           <none>
-rag                  k6-e2e-bench-scalar-l44sb                        0/1     Completed   0          6m8s    10.244.2.36   rag-ha-worker          <none>           <none>
-rag                  k6-ingest-2nvk2                                  0/1     Completed   0          11m     10.244.2.31   rag-ha-worker          <none>           <none>
-rag                  k6-resilient-sv2bs                               0/1     Completed   0          3m33s   10.244.2.39   rag-ha-worker          <none>           <none>
-rag                  k6-vec-bench-binary-b5kfv                        0/1     Completed   0          6m29s   10.244.2.34   rag-ha-worker          <none>           <none>
-rag                  k6-vec-bench-float32-8fzn9                       0/1     Completed   0          6m43s   10.244.2.32   rag-ha-worker          <none>           <none>
-rag                  k6-vec-bench-scalar-44665                        0/1     Completed   0          6m35s   10.244.2.33   rag-ha-worker          <none>           <none>
-rag                  rag-api-8546ff65b7-jbmvw                         1/1     Running     0          28m     10.244.2.16   rag-ha-worker          <none>           <none>
-rag                  rag-api-8546ff65b7-zrvv7                         1/1     Running     0          3m12s   10.244.3.15   rag-ha-worker3         <none>           <none>
+# kubectl get pods -A @ after 2026-11-20T11:55:14Z
+NAMESPACE            NAME                                             READY   STATUS      RESTARTS        AGE     IP            NODE                   NOMINATED NODE   READINESS GATES
+default              csi-hostpathplugin-2lfnk                         5/5     Running     0               85m     10.244.2.2    rag-ha-worker          <none>           <none>
+default              csi-hostpathplugin-4xfp4                         5/5     Running     0               85m     10.244.1.2    rag-ha-worker2         <none>           <none>
+default              csi-hostpathplugin-8ktwx                         5/5     Running     0               85m     10.244.3.3    rag-ha-worker3         <none>           <none>
+kube-system          coredns-6f6b679f8f-k7dss                         1/1     Running     0               86m     10.244.0.2    rag-ha-control-plane   <none>           <none>
+kube-system          coredns-6f6b679f8f-shjgj                         1/1     Running     0               86m     10.244.0.4    rag-ha-control-plane   <none>           <none>
+kube-system          etcd-rag-ha-control-plane                        1/1     Running     0               86m     172.19.0.4    rag-ha-control-plane   <none>           <none>
+kube-system          kindnet-gglkz                                    1/1     Running     0               86m     172.19.0.5    rag-ha-worker3         <none>           <none>
+kube-system          kindnet-rwq8t                                    1/1     Running     0               86m     172.19.0.4    rag-ha-control-plane   <none>           <none>
+kube-system          kindnet-wgqp9                                    1/1     Running     0               86m     172.19.0.2    rag-ha-worker2         <none>           <none>
+kube-system          kindnet-xlh8f                                    1/1     Running     0               86m     172.19.0.3    rag-ha-worker          <none>           <none>
+kube-system          kube-apiserver-rag-ha-control-plane              1/1     Running     0               86m     172.19.0.4    rag-ha-control-plane   <none>           <none>
+kube-system          kube-controller-manager-rag-ha-control-plane     1/1     Running     0               86m     172.19.0.4    rag-ha-control-plane   <none>           <none>
+kube-system          kube-proxy-bdj2d                                 1/1     Running     0               86m     172.19.0.4    rag-ha-control-plane   <none>           <none>
+kube-system          kube-proxy-c6hwx                                 1/1     Running     0               86m     172.19.0.2    rag-ha-worker2         <none>           <none>
+kube-system          kube-proxy-swdrs                                 1/1     Running     0               86m     172.19.0.5    rag-ha-worker3         <none>           <none>
+kube-system          kube-proxy-vrhgf                                 1/1     Running     0               86m     172.19.0.3    rag-ha-worker          <none>           <none>
+kube-system          kube-scheduler-rag-ha-control-plane              1/1     Running     0               86m     172.19.0.4    rag-ha-control-plane   <none>           <none>
+kube-system          snapshot-controller-7584778fb-zrbcv              1/1     Running     0               86m     10.244.3.2    rag-ha-worker3         <none>           <none>
+local-path-storage   local-path-provisioner-ccc7bf7fc-f66rp           1/1     Running     0               86m     10.244.0.3    rag-ha-control-plane   <none>           <none>
+observability        grafana-5f585c9767-7jdfp                         1/1     Running     0               3m11s   10.244.1.36   rag-ha-worker2         <none>           <none>
+observability        otel-collector-5c454f59f8-xlmdx                  1/1     Running     0               84m     10.244.3.7    rag-ha-worker3         <none>           <none>
+observability        prometheus-kube-state-metrics-7b9f54469c-7jmd5   1/1     Running     0               69m     10.244.3.10   rag-ha-worker3         <none>           <none>
+observability        prometheus-server-7fff9977c8-9s5tc               1/1     Running     0               69m     10.244.3.11   rag-ha-worker3         <none>           <none>
+observability        tempo-f8f9dd5dd-7hw9r                            1/1     Running     0               3m11s   10.244.1.37   rag-ha-worker2         <none>           <none>
+qdrant               qdrant-0                                         1/1     Running     0               3m8s    10.244.2.43   rag-ha-worker          <none>           <none>
+qdrant               qdrant-1                                         1/1     Running     0               33m     10.244.1.18   rag-ha-worker2         <none>           <none>
+qdrant               qdrant-2                                         1/1     Running     1 (5m10s ago)   5m11s   10.244.3.18   rag-ha-worker3         <none>           <none>
+qdrant               restore-snapshot-mfhn2                           0/1     Completed   0               8s      10.244.3.19   rag-ha-worker3         <none>           <none>
+rag                  embedding-6869dcbbb9-6wlhl                       1/1     Running     0               3m11s   10.244.1.35   rag-ha-worker2         <none>           <none>
+rag                  embedding-6869dcbbb9-97xhm                       1/1     Running     0               82m     10.244.3.8    rag-ha-worker3         <none>           <none>
+rag                  k6-e2e-bench-binary-42bg8                        0/1     Completed   0               5m56s   10.244.1.32   rag-ha-worker2         <none>           <none>
+rag                  k6-e2e-bench-float32-nr28t                       0/1     Completed   0               6m20s   10.244.1.30   rag-ha-worker2         <none>           <none>
+rag                  k6-e2e-bench-scalar-fcfp9                        0/1     Completed   0               6m7s    10.244.1.31   rag-ha-worker2         <none>           <none>
+rag                  k6-ingest-ndnwt                                  0/1     Completed   0               11m     10.244.1.26   rag-ha-worker2         <none>           <none>
+rag                  k6-resilient-x9pz8                               0/1     Completed   0               3m33s   10.244.1.34   rag-ha-worker2         <none>           <none>
+rag                  k6-vec-bench-binary-7llbm                        0/1     Completed   0               6m26s   10.244.1.29   rag-ha-worker2         <none>           <none>
+rag                  k6-vec-bench-float32-ddm9j                       0/1     Completed   0               6m42s   10.244.1.27   rag-ha-worker2         <none>           <none>
+rag                  k6-vec-bench-scalar-whp69                        0/1     Completed   0               6m34s   10.244.1.28   rag-ha-worker2         <none>           <none>
+rag                  rag-api-67c4db4c48-7sf8p                         1/1     Running     0               12m     10.244.3.17   rag-ha-worker3         <none>           <none>
+rag                  rag-api-67c4db4c48-gn46l                         1/1     Running     0               12m     10.244.1.25   rag-ha-worker2         <none>           <none>
 
 # qdrant pods @ after
-NAME                     READY   STATUS      RESTARTS   AGE     IP            NODE             NOMINATED NODE   READINESS GATES
-qdrant-0                 1/1     Running     0          38m     10.244.2.8    rag-ha-worker    <none>           <none>
-qdrant-1                 1/1     Running     0          3m9s    10.244.1.18   rag-ha-worker2   <none>           <none>
-qdrant-2                 1/1     Running     0          5m11s   10.244.3.14   rag-ha-worker3   <none>           <none>
-restore-snapshot-rkhll   0/1     Completed   0          9s      10.244.3.16   rag-ha-worker3   <none>           <none>
+NAME                     READY   STATUS      RESTARTS        AGE     IP            NODE             NOMINATED NODE   READINESS GATES
+qdrant-0                 1/1     Running     0               3m8s    10.244.2.43   rag-ha-worker    <none>           <none>
+qdrant-1                 1/1     Running     0               33m     10.244.1.18   rag-ha-worker2   <none>           <none>
+qdrant-2                 1/1     Running     1 (5m10s ago)   5m11s   10.244.3.18   rag-ha-worker3   <none>           <none>
+restore-snapshot-mfhn2   0/1     Completed   0               8s      10.244.3.19   rag-ha-worker3   <none>           <none>
 
 # pdb @ after
 NAME     MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
-qdrant   N/A             1                 1                     53m
+qdrant   N/A             1                 1                     84m
 
 # events @ after
-rag                  3m12s       Normal    Started                             pod/embedding-6869dcbbb9-8j8lc                        Started container embedding
-observability        3m12s       Normal    Pulling                             pod/grafana-5f585c9767-82q8m                          Pulling image "docker.io/grafana/grafana:11.3.1"
-observability        3m12s       Normal    Pulling                             pod/tempo-f8f9dd5dd-t5zwm                             Pulling image "grafana/tempo:2.6.1"
-rag                  3m12s       Normal    Created                             pod/rag-api-8546ff65b7-zrvv7                          Created container rag-api
-rag                  3m12s       Normal    Started                             pod/rag-api-8546ff65b7-zrvv7                          Started container rag-api
-rag                  3m12s       Normal    Created                             pod/embedding-6869dcbbb9-8j8lc                        Created container embedding
-qdrant               3m9s        Normal    SuccessfulCreate                    statefulset/qdrant                                    create Pod qdrant-1 in StatefulSet qdrant successful
-qdrant               3m9s        Warning   FailedScheduling                    pod/qdrant-1                                          0/4 nodes are available: 1 node(s) had untolerated taint {node-role.kubernetes.io/control-plane: }, 1 node(s) were unschedulable, 2 node(s) had volume node affinity conflict. preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
-default              3m7s        Normal    NodeNotSchedulable                  node/rag-ha-worker2                                   Node rag-ha-worker2 status is now: NodeNotSchedulable
-observability        2m59s       Normal    Started                             pod/grafana-5f585c9767-82q8m                          Started container grafana
-observability        2m59s       Normal    Created                             pod/grafana-5f585c9767-82q8m                          Created container grafana
-observability        2m59s       Normal    Pulled                              pod/grafana-5f585c9767-82q8m                          Successfully pulled image "docker.io/grafana/grafana:11.3.1" in 13.266s (13.266s including waiting). Image size: 132721657 bytes.
-observability        2m53s       Warning   Unhealthy                           pod/grafana-5f585c9767-82q8m                          Readiness probe failed: Get "http://10.244.2.41:3000/api/health": dial tcp 10.244.2.41:3000: connect: connection refused
-observability        2m50s       Normal    Created                             pod/tempo-f8f9dd5dd-t5zwm                             Created container tempo
-observability        2m50s       Normal    Pulled                              pod/tempo-f8f9dd5dd-t5zwm                             Successfully pulled image "grafana/tempo:2.6.1" in 9.537s (22.797s including waiting). Image size: 52364679 bytes.
-observability        2m50s       Normal    Started                             pod/tempo-f8f9dd5dd-t5zwm                             Started container tempo
-observability        2m28s       Warning   Unhealthy                           pod/tempo-f8f9dd5dd-t5zwm                             Readiness probe failed: HTTP probe failed with statuscode: 503
-rag                  60s         Normal    Completed                           job/k6-resilient                                      Job completed
-qdrant               58s         Normal    Scheduled                           pod/qdrant-1                                          Successfully assigned qdrant/qdrant-1 to rag-ha-worker2
-qdrant               58s         Normal    Pulled                              pod/qdrant-1                                          Container image "docker.io/qdrant/qdrant:v1.20.2" already present on machine
-qdrant               58s         Normal    Created                             pod/qdrant-1                                          Created container ensure-dir-ownership
-qdrant               57s         Normal    Pulled                              pod/qdrant-1                                          Container image "docker.io/qdrant/qdrant:v1.20.2" already present on machine
-qdrant               57s         Normal    Created                             pod/qdrant-1                                          Created container qdrant
-qdrant               57s         Normal    Started                             pod/qdrant-1                                          Started container qdrant
-qdrant               57s         Normal    Started                             pod/qdrant-1                                          Started container ensure-dir-ownership
-default              55s         Normal    NodeSchedulable                     node/rag-ha-worker2                                   Node rag-ha-worker2 status is now: NodeSchedulable
-qdrant               32s         Warning   Unhealthy                           pod/qdrant-1                                          Readiness probe failed: HTTP probe failed with statuscode: 503
-qdrant               13s         Normal    SnapshotReady                       volumesnapshot/qdrant-snap-dr-demo                    Snapshot qdrant/qdrant-snap-dr-demo is ready to use.
-qdrant               13s         Normal    SnapshotCreated                     volumesnapshot/qdrant-snap-dr-demo                    Snapshot qdrant/qdrant-snap-dr-demo was successfully created by the CSI driver.
-qdrant               13s         Normal    CreatingSnapshot                    volumesnapshot/qdrant-snap-dr-demo                    Waiting for a snapshot qdrant/qdrant-snap-dr-demo to be created by the CSI driver.
-qdrant               9s          Normal    ExternalProvisioning                persistentvolumeclaim/qdrant-restored                 Waiting for a volume to be created either by the external provisioner 'hostpath.csi.k8s.io' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
-qdrant               9s          Normal    WaitForFirstConsumer                persistentvolumeclaim/qdrant-restored                 waiting for first consumer to be created before binding
-qdrant               9s          Normal    SuccessfulCreate                    job/restore-snapshot                                  Created pod: restore-snapshot-rkhll
-qdrant               9s          Normal    Provisioning                        persistentvolumeclaim/qdrant-restored                 External provisioner is provisioning volume for claim "qdrant/qdrant-restored"
-qdrant               9s          Normal    ProvisioningSucceeded               persistentvolumeclaim/qdrant-restored                 Successfully provisioned volume pvc-4b6a4338-2023-46d9-ba4b-7a5d424b0bfc
-qdrant               8s          Normal    Scheduled                           pod/restore-snapshot-rkhll                            Successfully assigned qdrant/restore-snapshot-rkhll to rag-ha-worker3
-qdrant               8s          Normal    Pulled                              pod/restore-snapshot-rkhll                            Container image "rag-api:0.1.0" already present on machine
-qdrant               8s          Normal    Created                             pod/restore-snapshot-rkhll                            Created container restore
-qdrant               8s          Normal    Started                             pod/restore-snapshot-rkhll                            Started container restore
-qdrant               4s          Normal    Completed                           job/restore-snapshot                                  Job completed
+qdrant          3m12s       Normal    Killing                 pod/qdrant-0                            Stopping container qdrant
+observability   3m12s       Normal    Created                 pod/tempo-f8f9dd5dd-7hw9r               Created container tempo
+observability   3m12s       Normal    Started                 pod/tempo-f8f9dd5dd-7hw9r               Started container tempo
+rag             3m12s       Normal    Scheduled               pod/embedding-6869dcbbb9-6wlhl          Successfully assigned rag/embedding-6869dcbbb9-6wlhl to rag-ha-worker2
+observability   3m12s       Normal    Scheduled               pod/grafana-5f585c9767-7jdfp            Successfully assigned observability/grafana-5f585c9767-7jdfp to rag-ha-worker2
+observability   3m12s       Normal    Created                 pod/grafana-5f585c9767-7jdfp            Created container grafana
+observability   3m12s       Normal    SuccessfulCreate        replicaset/tempo-f8f9dd5dd              Created pod: tempo-f8f9dd5dd-7hw9r
+rag             3m12s       Normal    SuccessfulCreate        replicaset/embedding-6869dcbbb9         Created pod: embedding-6869dcbbb9-6wlhl
+observability   3m12s       Normal    Pulled                  pod/grafana-5f585c9767-7jdfp            Container image "docker.io/grafana/grafana:11.3.1" already present on machine
+rag             3m12s       Normal    Pulled                  pod/embedding-6869dcbbb9-6wlhl          Container image "rag-embed:0.1.0" already present on machine
+rag             3m12s       Normal    Created                 pod/embedding-6869dcbbb9-6wlhl          Created container embedding
+rag             3m12s       Normal    Started                 pod/embedding-6869dcbbb9-6wlhl          Started container embedding
+default         3m11s       Normal    NodeNotSchedulable      node/rag-ha-worker                      Node rag-ha-worker status is now: NodeNotSchedulable
+observability   3m10s       Warning   Unhealthy               pod/grafana-5f585c9767-7jdfp            Readiness probe failed: Get "http://10.244.1.36:3000/api/health": dial tcp 10.244.1.36:3000: connect: connection refused
+qdrant          3m9s        Normal    SuccessfulCreate        statefulset/qdrant                      create Pod qdrant-0 in StatefulSet qdrant successful
+qdrant          3m9s        Warning   FailedScheduling        pod/qdrant-0                            0/4 nodes are available: 1 node(s) had untolerated taint {node-role.kubernetes.io/control-plane: }, 1 node(s) were unschedulable, 2 node(s) had volume node affinity conflict. preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+observability   2m47s       Warning   Unhealthy               pod/tempo-f8f9dd5dd-7hw9r               Readiness probe failed: HTTP probe failed with statuscode: 503
+rag             60s         Normal    Completed               job/k6-resilient                        Job completed
+qdrant          60s         Normal    Scheduled               pod/qdrant-0                            Successfully assigned qdrant/qdrant-0 to rag-ha-worker
+qdrant          59s         Normal    Started                 pod/qdrant-0                            Started container ensure-dir-ownership
+qdrant          59s         Normal    Created                 pod/qdrant-0                            Created container ensure-dir-ownership
+qdrant          59s         Normal    Pulled                  pod/qdrant-0                            Container image "docker.io/qdrant/qdrant:v1.20.2" already present on machine
+qdrant          59s         Normal    Pulled                  pod/qdrant-0                            Container image "docker.io/qdrant/qdrant:v1.20.2" already present on machine
+qdrant          59s         Normal    Created                 pod/qdrant-0                            Created container qdrant
+qdrant          59s         Normal    Started                 pod/qdrant-0                            Started container qdrant
+default         59s         Normal    NodeSchedulable         node/rag-ha-worker                      Node rag-ha-worker status is now: NodeSchedulable
+qdrant          29s         Warning   Unhealthy               pod/qdrant-0                            Readiness probe failed: HTTP probe failed with statuscode: 503
+qdrant          12s         Normal    CreatingSnapshot        volumesnapshot/qdrant-snap-dr-demo      Waiting for a snapshot qdrant/qdrant-snap-dr-demo to be created by the CSI driver.
+qdrant          10s         Normal    SnapshotCreated         volumesnapshot/qdrant-snap-dr-demo      Snapshot qdrant/qdrant-snap-dr-demo was successfully created by the CSI driver.
+qdrant          10s         Normal    SnapshotReady           volumesnapshot/qdrant-snap-dr-demo      Snapshot qdrant/qdrant-snap-dr-demo is ready to use.
+qdrant          9s          Normal    Provisioning            persistentvolumeclaim/qdrant-restored   External provisioner is provisioning volume for claim "qdrant/qdrant-restored"
+qdrant          9s          Normal    ExternalProvisioning    persistentvolumeclaim/qdrant-restored   Waiting for a volume to be created either by the external provisioner 'hostpath.csi.k8s.io' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+qdrant          9s          Normal    SuccessfulCreate        job/restore-snapshot                    Created pod: restore-snapshot-mfhn2
+qdrant          9s          Normal    WaitForFirstConsumer    persistentvolumeclaim/qdrant-restored   waiting for first consumer to be created before binding
+qdrant          8s          Normal    ProvisioningSucceeded   persistentvolumeclaim/qdrant-restored   Successfully provisioned volume pvc-4e29738a-f9e2-4324-9706-25c1eaa355b5
+qdrant          8s          Normal    Scheduled               pod/restore-snapshot-mfhn2              Successfully assigned qdrant/restore-snapshot-mfhn2 to rag-ha-worker3
+qdrant          7s          Normal    Pulled                  pod/restore-snapshot-mfhn2              Container image "rag-api:0.1.0" already present on machine
+qdrant          7s          Normal    Created                 pod/restore-snapshot-mfhn2              Created container restore
+qdrant          7s          Normal    Started                 pod/restore-snapshot-mfhn2              Started container restore
+qdrant          4s          Normal    Completed               job/restore-snapshot                    Job completed

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-20T11:29:31Z",
+  "generated_at": "2026-11-20T11:56:50Z",
   "host": {
     "generated_at": "2026-11-20T11:08:10Z",
     "host": "DESKTOP-OU1GD19",
@@ -20,8 +20,8 @@
     {
       "scenario": "smoke",
       "status": "PASS",
-      "duration_ms": 18005,
-      "started_at": "2026-11-20T11:12:45Z",
+      "duration_ms": 12161,
+      "started_at": "2026-11-20T11:43:59Z",
       "assertions_passed": 28,
       "assertions_failed": 0,
       "reason": ""
@@ -29,8 +29,8 @@
     {
       "scenario": "ingest-load",
       "status": "PASS",
-      "duration_ms": 277495,
-      "started_at": "2026-11-20T11:13:04Z",
+      "duration_ms": 256870,
+      "started_at": "2026-11-20T11:44:12Z",
       "assertions_passed": 8,
       "assertions_failed": 0,
       "reason": ""
@@ -38,8 +38,8 @@
     {
       "scenario": "bench-quant",
       "status": "PASS",
-      "duration_ms": 67423,
-      "started_at": "2026-11-20T11:27:38Z",
+      "duration_ms": 68447,
+      "started_at": "2026-11-20T11:48:30Z",
       "assertions_passed": 3,
       "assertions_failed": 0,
       "reason": ""
@@ -47,8 +47,8 @@
     {
       "scenario": "pod-kill",
       "status": "PASS",
-      "duration_ms": 117076,
-      "started_at": "2026-11-20T11:18:56Z",
+      "duration_ms": 118272,
+      "started_at": "2026-11-20T11:49:41Z",
       "assertions_passed": 8,
       "assertions_failed": 0,
       "reason": ""
@@ -56,8 +56,8 @@
     {
       "scenario": "node-drain",
       "status": "PASS",
-      "duration_ms": 190897,
-      "started_at": "2026-11-20T11:20:54Z",
+      "duration_ms": 194932,
+      "started_at": "2026-11-20T11:51:40Z",
       "assertions_passed": 8,
       "assertions_failed": 0,
       "reason": ""
@@ -65,8 +65,8 @@
     {
       "scenario": "snapshot-restore",
       "status": "PASS",
-      "duration_ms": 22291,
-      "started_at": "2026-11-20T11:24:07Z",
+      "duration_ms": 17003,
+      "started_at": "2026-11-20T11:54:57Z",
       "assertions_passed": 10,
       "assertions_failed": 0,
       "reason": ""
@@ -136,10 +136,18 @@
       "finished_at": "2026-11-20T10:33:16Z",
       "budget_s": null,
       "over_budget": false
+    },
+    {
+      "phase": "fast-reset",
+      "status": "ok",
+      "seconds": 20.5,
+      "finished_at": "2026-11-20T11:43:19Z",
+      "budget_s": null,
+      "over_budget": false
     }
   ],
   "bench": {
-    "generated_at": "2026-11-20T11:28:45.547557Z",
+    "generated_at": "2026-11-20T11:49:39.116926Z",
     "vectors": 50000,
     "dim": 384,
     "top_k": 10,
@@ -149,45 +157,45 @@
         "label": "float32 (baseline)",
         "vectors": 50000,
         "dim": 384,
-        "db_p50_ms": 13.46,
-        "db_p95_ms": 17.39,
-        "db_p99_ms": 31.53,
-        "e2e_p50_ms": 33.88,
-        "e2e_p95_ms": 77.45,
+        "db_p50_ms": 13.8,
+        "db_p95_ms": 17.57,
+        "db_p99_ms": 44.62,
+        "e2e_p50_ms": 31.87,
+        "e2e_p95_ms": 85.12,
         "recall_at_10": null,
         "recall_min": null,
-        "disk_bytes": 163229696,
-        "disk_mb": 163.23
+        "disk_bytes": 128413696,
+        "disk_mb": 128.41
       },
       {
         "collection": "bench_scalar",
         "label": "scalar int8",
         "vectors": 50000,
         "dim": 384,
-        "db_p50_ms": 14.36,
-        "db_p95_ms": 21.68,
-        "db_p99_ms": 42.3,
-        "e2e_p50_ms": 45.82,
-        "e2e_p95_ms": 86.71,
-        "recall_at_10": 0.905,
-        "recall_min": 0.7,
-        "disk_bytes": 163221504,
-        "disk_mb": 163.22
+        "db_p50_ms": 14.12,
+        "db_p95_ms": 19.77,
+        "db_p99_ms": 38.1,
+        "e2e_p50_ms": 32.09,
+        "e2e_p95_ms": 79.33,
+        "recall_at_10": 0.907,
+        "recall_min": 0.8,
+        "disk_bytes": 128421888,
+        "disk_mb": 128.42
       },
       {
         "collection": "bench_binary",
         "label": "binary + rescore",
         "vectors": 50000,
         "dim": 384,
-        "db_p50_ms": 7.66,
-        "db_p95_ms": 12.09,
-        "db_p99_ms": 17.31,
-        "e2e_p50_ms": 21.41,
-        "e2e_p95_ms": 81.62,
-        "recall_at_10": 0.892,
+        "db_p50_ms": 12.38,
+        "db_p95_ms": 19.44,
+        "db_p99_ms": 30.52,
+        "e2e_p50_ms": 28.49,
+        "e2e_p95_ms": 82.06,
+        "recall_at_10": 0.89,
         "recall_min": 0.2,
-        "disk_bytes": 165154816,
-        "disk_mb": 165.15
+        "disk_bytes": 139509760,
+        "disk_mb": 139.51
       }
     ]
   },
@@ -1181,6 +1189,319 @@
         "scope": "cluster"
       },
       "ts": "2026-11-20T11:28:45Z"
+    },
+    {
+      "scenario": "smoke",
+      "metric": "raft_peers",
+      "value": 3,
+      "unit": "peers",
+      "extra": {},
+      "ts": "2026-11-20T11:44:02Z"
+    },
+    {
+      "scenario": "smoke",
+      "metric": "search_e2e_ms",
+      "value": 10.74,
+      "unit": "ms",
+      "extra": {},
+      "ts": "2026-11-20T11:44:08Z"
+    },
+    {
+      "scenario": "smoke",
+      "metric": "answer_generate_ms",
+      "value": 38.37,
+      "unit": "ms",
+      "extra": {},
+      "ts": "2026-11-20T11:44:09Z"
+    },
+    {
+      "scenario": "smoke",
+      "metric": "trace_span_count",
+      "value": 6,
+      "unit": "spans",
+      "extra": {},
+      "ts": "2026-11-20T11:44:11Z"
+    },
+    {
+      "scenario": "ingest-load",
+      "metric": "k6_ingest_wall_seconds",
+      "value": 252,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:48:26Z"
+    },
+    {
+      "scenario": "ingest-load",
+      "metric": "ingested_points",
+      "value": 50000,
+      "unit": "points",
+      "extra": {
+        "collection": "bench_float32"
+      },
+      "ts": "2026-11-20T11:48:27Z"
+    },
+    {
+      "scenario": "ingest-load",
+      "metric": "ingested_points",
+      "value": 50000,
+      "unit": "points",
+      "extra": {
+        "collection": "bench_scalar"
+      },
+      "ts": "2026-11-20T11:48:28Z"
+    },
+    {
+      "scenario": "ingest-load",
+      "metric": "ingested_points",
+      "value": 50000,
+      "unit": "points",
+      "extra": {
+        "collection": "bench_binary"
+      },
+      "ts": "2026-11-20T11:48:28Z"
+    },
+    {
+      "scenario": "ingest-load",
+      "metric": "ingest_docs_per_second",
+      "value": 197.5,
+      "unit": "docs/s",
+      "extra": {},
+      "ts": "2026-11-20T11:48:28Z"
+    },
+    {
+      "scenario": "ingest-load",
+      "metric": "ingest_p95_ms",
+      "value": 3116.5093879999995,
+      "unit": "ms",
+      "extra": {},
+      "ts": "2026-11-20T11:48:28Z"
+    },
+    {
+      "scenario": "ingest-load",
+      "metric": "ingest_wall_seconds",
+      "value": 253.2,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:48:28Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_vec-bench-float32_wall_seconds",
+      "value": 8,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:48:41Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_vec-bench-scalar_wall_seconds",
+      "value": 7,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:48:49Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_vec-bench-binary_wall_seconds",
+      "value": 5,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:48:55Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_e2e-bench-float32_wall_seconds",
+      "value": 12,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:49:08Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_e2e-bench-scalar_wall_seconds",
+      "value": 10,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:49:19Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_e2e-bench-binary_wall_seconds",
+      "value": 12,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:49:32Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "collection_disk_bytes",
+      "value": 128413696,
+      "unit": "bytes",
+      "extra": {
+        "collection": "bench_float32",
+        "method": "du -sk (allocated)"
+      },
+      "ts": "2026-11-20T11:49:36Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "collection_disk_bytes",
+      "value": 128421888,
+      "unit": "bytes",
+      "extra": {
+        "collection": "bench_scalar",
+        "method": "du -sk (allocated)"
+      },
+      "ts": "2026-11-20T11:49:36Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "collection_disk_bytes",
+      "value": 139509760,
+      "unit": "bytes",
+      "extra": {
+        "collection": "bench_binary",
+        "method": "du -sk (allocated)"
+      },
+      "ts": "2026-11-20T11:49:36Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "qdrant_rss_bytes",
+      "value": 486862848,
+      "unit": "bytes",
+      "extra": {
+        "scope": "cluster"
+      },
+      "ts": "2026-11-20T11:49:38Z"
+    },
+    {
+      "scenario": "pod-kill",
+      "metric": "pod_kill_recovery_seconds",
+      "value": 18.8,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:50:23Z"
+    },
+    {
+      "scenario": "pod-kill",
+      "metric": "k6_resilient_wall_seconds",
+      "value": 113,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:51:36Z"
+    },
+    {
+      "scenario": "pod-kill",
+      "metric": "pod_kill_failure_rate",
+      "value": 0,
+      "unit": "ratio",
+      "extra": {},
+      "ts": "2026-11-20T11:51:37Z"
+    },
+    {
+      "scenario": "pod-kill",
+      "metric": "pod_kill_iterations",
+      "value": 2200,
+      "unit": "requests",
+      "extra": {},
+      "ts": "2026-11-20T11:51:37Z"
+    },
+    {
+      "scenario": "pod-kill",
+      "metric": "pod_kill_qdrant_retries",
+      "value": 0,
+      "unit": "retries",
+      "extra": {},
+      "ts": "2026-11-20T11:51:39Z"
+    },
+    {
+      "scenario": "node-drain",
+      "metric": "node_drain_seconds",
+      "value": 5.4,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:52:09Z"
+    },
+    {
+      "scenario": "node-drain",
+      "metric": "k6_resilient_wall_seconds",
+      "value": 154,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:54:16Z"
+    },
+    {
+      "scenario": "node-drain",
+      "metric": "node_drain_failure_rate",
+      "value": 0,
+      "unit": "ratio",
+      "extra": {},
+      "ts": "2026-11-20T11:54:16Z"
+    },
+    {
+      "scenario": "node-drain",
+      "metric": "node_drain_iterations",
+      "value": 3000,
+      "unit": "requests",
+      "extra": {},
+      "ts": "2026-11-20T11:54:16Z"
+    },
+    {
+      "scenario": "node-drain",
+      "metric": "node_drain_full_recovery_seconds",
+      "value": 169.7,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:54:53Z"
+    },
+    {
+      "scenario": "snapshot-restore",
+      "metric": "snapshot_create_seconds",
+      "value": 5.2,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:55:03Z"
+    },
+    {
+      "scenario": "snapshot-restore",
+      "metric": "snapshot_file_bytes",
+      "value": 7866368,
+      "unit": "bytes",
+      "extra": {},
+      "ts": "2026-11-20T11:55:04Z"
+    },
+    {
+      "scenario": "snapshot-restore",
+      "metric": "csi_snapshot_seconds",
+      "value": 2.6,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:55:06Z"
+    },
+    {
+      "scenario": "snapshot-restore",
+      "metric": "restore_seconds",
+      "value": 6.4,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:55:14Z"
+    },
+    {
+      "scenario": "snapshot-restore",
+      "metric": "restore_rto_seconds",
+      "value": 15.3,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:55:14Z"
+    },
+    {
+      "scenario": "snapshot-restore",
+      "metric": "restored_points",
+      "value": 2000,
+      "unit": "points",
+      "extra": {},
+      "ts": "2026-11-20T11:55:14Z"
     }
   ],
   "dashboards": {

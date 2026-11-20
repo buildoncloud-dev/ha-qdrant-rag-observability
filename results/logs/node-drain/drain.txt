@@ -1,13 +1,11 @@
-node/rag-ha-worker2 cordoned
-Warning: ignoring DaemonSet-managed Pods: default/csi-hostpathplugin-4xfp4, kube-system/kindnet-wgqp9, kube-system/kube-proxy-c6hwx
-evicting pod rag/rag-api-8546ff65b7-4vksf
-evicting pod observability/tempo-f8f9dd5dd-wrzbr
-evicting pod observability/grafana-5f585c9767-dl8ls
-evicting pod rag/embedding-6869dcbbb9-ch88k
-evicting pod qdrant/qdrant-1
-pod/grafana-5f585c9767-dl8ls evicted
-pod/tempo-f8f9dd5dd-wrzbr evicted
-pod/qdrant-1 evicted
-pod/embedding-6869dcbbb9-ch88k evicted
-pod/rag-api-8546ff65b7-4vksf evicted
-node/rag-ha-worker2 drained
+node/rag-ha-worker cordoned
+Warning: ignoring DaemonSet-managed Pods: default/csi-hostpathplugin-2lfnk, kube-system/kindnet-xlh8f, kube-system/kube-proxy-vrhgf
+evicting pod rag/embedding-6869dcbbb9-8j8lc
+evicting pod observability/tempo-f8f9dd5dd-t5zwm
+evicting pod observability/grafana-5f585c9767-82q8m
+evicting pod qdrant/qdrant-0
+pod/grafana-5f585c9767-82q8m evicted
+pod/tempo-f8f9dd5dd-t5zwm evicted
+pod/qdrant-0 evicted
+pod/embedding-6869dcbbb9-8j8lc evicted
+node/rag-ha-worker drained

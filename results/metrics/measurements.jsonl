@@ -124,3 +124,44 @@
 {"scenario":"bench-quant","metric":"collection_disk_bytes","value":165154816,"unit":"bytes","extra":{"collection":"bench_binary","method":"du -sk (allocated)"},"ts":"2026-11-20T11:28:43Z"}
 {"scenario":"bench-quant","metric":"qdrant_rss_bytes","value":454627328,"unit":"bytes","extra":{"scope":"cluster"},"ts":"2026-11-20T11:28:45Z"}
 {"scenario":"bench-quant","metric":"qdrant_vectors_total","value":,"unit":"vectors","extra":{"scope":"cluster"},"ts":"2026-11-20T11:28:45Z"}
+{"scenario":"smoke","metric":"raft_peers","value":3,"unit":"peers","extra":{},"ts":"2026-11-20T11:44:02Z"}
+{"scenario":"smoke","metric":"collection_quantization","value":none,"unit":"","extra":{"collection":"bench_float32"},"ts":"2026-11-20T11:44:03Z"}
+{"scenario":"smoke","metric":"collection_quantization","value":none,"unit":"","extra":{"collection":"bench_scalar"},"ts":"2026-11-20T11:44:04Z"}
+{"scenario":"smoke","metric":"collection_quantization","value":none,"unit":"","extra":{"collection":"bench_binary"},"ts":"2026-11-20T11:44:05Z"}
+{"scenario":"smoke","metric":"search_e2e_ms","value":10.74,"unit":"ms","extra":{},"ts":"2026-11-20T11:44:08Z"}
+{"scenario":"smoke","metric":"answer_generate_ms","value":38.37,"unit":"ms","extra":{},"ts":"2026-11-20T11:44:09Z"}
+{"scenario":"smoke","metric":"trace_span_count","value":6,"unit":"spans","extra":{},"ts":"2026-11-20T11:44:11Z"}
+{"scenario":"ingest-load","metric":"k6_ingest_wall_seconds","value":252,"unit":"s","extra":{},"ts":"2026-11-20T11:48:26Z"}
+{"scenario":"ingest-load","metric":"ingested_points","value":50000,"unit":"points","extra":{"collection":"bench_float32"},"ts":"2026-11-20T11:48:27Z"}
+{"scenario":"ingest-load","metric":"ingested_points","value":50000,"unit":"points","extra":{"collection":"bench_scalar"},"ts":"2026-11-20T11:48:28Z"}
+{"scenario":"ingest-load","metric":"ingested_points","value":50000,"unit":"points","extra":{"collection":"bench_binary"},"ts":"2026-11-20T11:48:28Z"}
+{"scenario":"ingest-load","metric":"ingest_docs_per_second","value":197.5,"unit":"docs/s","extra":{},"ts":"2026-11-20T11:48:28Z"}
+{"scenario":"ingest-load","metric":"ingest_p95_ms","value":3116.5093879999995,"unit":"ms","extra":{},"ts":"2026-11-20T11:48:28Z"}
+{"scenario":"ingest-load","metric":"ingest_wall_seconds","value":253.2,"unit":"s","extra":{},"ts":"2026-11-20T11:48:28Z"}
+{"scenario":"bench-quant","metric":"k6_vec-bench-float32_wall_seconds","value":8,"unit":"s","extra":{},"ts":"2026-11-20T11:48:41Z"}
+{"scenario":"bench-quant","metric":"k6_vec-bench-scalar_wall_seconds","value":7,"unit":"s","extra":{},"ts":"2026-11-20T11:48:49Z"}
+{"scenario":"bench-quant","metric":"k6_vec-bench-binary_wall_seconds","value":5,"unit":"s","extra":{},"ts":"2026-11-20T11:48:55Z"}
+{"scenario":"bench-quant","metric":"k6_e2e-bench-float32_wall_seconds","value":12,"unit":"s","extra":{},"ts":"2026-11-20T11:49:08Z"}
+{"scenario":"bench-quant","metric":"k6_e2e-bench-scalar_wall_seconds","value":10,"unit":"s","extra":{},"ts":"2026-11-20T11:49:19Z"}
+{"scenario":"bench-quant","metric":"k6_e2e-bench-binary_wall_seconds","value":12,"unit":"s","extra":{},"ts":"2026-11-20T11:49:32Z"}
+{"scenario":"bench-quant","metric":"collection_disk_bytes","value":128413696,"unit":"bytes","extra":{"collection":"bench_float32","method":"du -sk (allocated)"},"ts":"2026-11-20T11:49:36Z"}
+{"scenario":"bench-quant","metric":"collection_disk_bytes","value":128421888,"unit":"bytes","extra":{"collection":"bench_scalar","method":"du -sk (allocated)"},"ts":"2026-11-20T11:49:36Z"}
+{"scenario":"bench-quant","metric":"collection_disk_bytes","value":139509760,"unit":"bytes","extra":{"collection":"bench_binary","method":"du -sk (allocated)"},"ts":"2026-11-20T11:49:36Z"}
+{"scenario":"bench-quant","metric":"qdrant_rss_bytes","value":486862848,"unit":"bytes","extra":{"scope":"cluster"},"ts":"2026-11-20T11:49:38Z"}
+{"scenario":"bench-quant","metric":"qdrant_vectors_total","value":,"unit":"vectors","extra":{"scope":"cluster"},"ts":"2026-11-20T11:49:39Z"}
+{"scenario":"pod-kill","metric":"pod_kill_recovery_seconds","value":18.8,"unit":"s","extra":{},"ts":"2026-11-20T11:50:23Z"}
+{"scenario":"pod-kill","metric":"k6_resilient_wall_seconds","value":113,"unit":"s","extra":{},"ts":"2026-11-20T11:51:36Z"}
+{"scenario":"pod-kill","metric":"pod_kill_failure_rate","value":0,"unit":"ratio","extra":{},"ts":"2026-11-20T11:51:37Z"}
+{"scenario":"pod-kill","metric":"pod_kill_iterations","value":2200,"unit":"requests","extra":{},"ts":"2026-11-20T11:51:37Z"}
+{"scenario":"pod-kill","metric":"pod_kill_qdrant_retries","value":0,"unit":"retries","extra":{},"ts":"2026-11-20T11:51:39Z"}
+{"scenario":"node-drain","metric":"node_drain_seconds","value":5.4,"unit":"s","extra":{},"ts":"2026-11-20T11:52:09Z"}
+{"scenario":"node-drain","metric":"k6_resilient_wall_seconds","value":154,"unit":"s","extra":{},"ts":"2026-11-20T11:54:16Z"}
+{"scenario":"node-drain","metric":"node_drain_failure_rate","value":0,"unit":"ratio","extra":{},"ts":"2026-11-20T11:54:16Z"}
+{"scenario":"node-drain","metric":"node_drain_iterations","value":3000,"unit":"requests","extra":{},"ts":"2026-11-20T11:54:16Z"}
+{"scenario":"node-drain","metric":"node_drain_full_recovery_seconds","value":169.7,"unit":"s","extra":{},"ts":"2026-11-20T11:54:53Z"}
+{"scenario":"snapshot-restore","metric":"snapshot_create_seconds","value":5.2,"unit":"s","extra":{},"ts":"2026-11-20T11:55:03Z"}
+{"scenario":"snapshot-restore","metric":"snapshot_file_bytes","value":7866368,"unit":"bytes","extra":{},"ts":"2026-11-20T11:55:04Z"}
+{"scenario":"snapshot-restore","metric":"csi_snapshot_seconds","value":2.6,"unit":"s","extra":{},"ts":"2026-11-20T11:55:06Z"}
+{"scenario":"snapshot-restore","metric":"restore_seconds","value":6.4,"unit":"s","extra":{},"ts":"2026-11-20T11:55:14Z"}
+{"scenario":"snapshot-restore","metric":"restore_rto_seconds","value":15.3,"unit":"s","extra":{},"ts":"2026-11-20T11:55:14Z"}
+{"scenario":"snapshot-restore","metric":"restored_points","value":2000,"unit":"points","extra":{},"ts":"2026-11-20T11:55:14Z"}

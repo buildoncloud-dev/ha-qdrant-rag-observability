@@ -46,3 +46,23 @@
 {"ts":"2026-11-20T11:24:31Z","epoch_ms":1795173871093,"scenario":"snapshot-restore","event":"end","detail":"PASS in 22291ms"}
 {"ts":"2026-11-20T11:27:38Z","epoch_ms":1795174058393,"scenario":"bench-quant","event":"start","detail":""}
 {"ts":"2026-11-20T11:28:47Z","epoch_ms":1795174127095,"scenario":"bench-quant","event":"end","detail":"PASS in 67423ms"}
+{"ts":"2026-11-20T11:43:59Z","epoch_ms":1795175039723,"scenario":"smoke","event":"start","detail":""}
+{"ts":"2026-11-20T11:44:12Z","epoch_ms":1795175052838,"scenario":"smoke","event":"end","detail":"PASS in 12161ms"}
+{"ts":"2026-11-20T11:44:12Z","epoch_ms":1795175052916,"scenario":"ingest-load","event":"start","detail":""}
+{"ts":"2026-11-20T11:48:30Z","epoch_ms":1795175310794,"scenario":"ingest-load","event":"end","detail":"PASS in 256870ms"}
+{"ts":"2026-11-20T11:48:30Z","epoch_ms":1795175310905,"scenario":"bench-quant","event":"start","detail":""}
+{"ts":"2026-11-20T11:49:41Z","epoch_ms":1795175381040,"scenario":"bench-quant","event":"end","detail":"PASS in 68447ms"}
+{"ts":"2026-11-20T11:49:41Z","epoch_ms":1795175381195,"scenario":"pod-kill","event":"start","detail":""}
+{"ts":"2026-11-20T11:50:04Z","epoch_ms":1795175404173,"scenario":"pod-kill","event":"trigger","detail":"delete pod qdrant-2 on rag-ha-worker3"}
+{"ts":"2026-11-20T11:50:23Z","epoch_ms":1795175423049,"scenario":"pod-kill","event":"recovered","detail":"pod ready + 3 peers after 18840ms"}
+{"ts":"2026-11-20T11:51:40Z","epoch_ms":1795175500483,"scenario":"pod-kill","event":"end","detail":"PASS in 118272ms"}
+{"ts":"2026-11-20T11:51:40Z","epoch_ms":1795175500556,"scenario":"node-drain","event":"start","detail":""}
+{"ts":"2026-11-20T11:52:03Z","epoch_ms":1795175523592,"scenario":"node-drain","event":"trigger","detail":"drain rag-ha-worker (hosts qdrant-0)"}
+{"ts":"2026-11-20T11:52:09Z","epoch_ms":1795175529031,"scenario":"node-drain","event":"drained","detail":"rag-ha-worker in 5406ms"}
+{"ts":"2026-11-20T11:54:16Z","epoch_ms":1795175656794,"scenario":"node-drain","event":"uncordoned","detail":"rag-ha-worker"}
+{"ts":"2026-11-20T11:54:57Z","epoch_ms":1795175697703,"scenario":"node-drain","event":"end","detail":"PASS in 194932ms"}
+{"ts":"2026-11-20T11:54:57Z","epoch_ms":1795175697775,"scenario":"snapshot-restore","event":"start","detail":""}
+{"ts":"2026-11-20T11:55:03Z","epoch_ms":1795175703930,"scenario":"snapshot-restore","event":"snapshot_created","detail":"dr_demo-4060793893302193-2026-11-20-11-55-03-0.snapshot"}
+{"ts":"2026-11-20T11:55:06Z","epoch_ms":1795175706849,"scenario":"snapshot-restore","event":"csi_snapshot_ready","detail":"2635ms"}
+{"ts":"2026-11-20T11:55:14Z","epoch_ms":1795175714103,"scenario":"snapshot-restore","event":"restore_verified","detail":"dr_demo_restored 2000 points"}
+{"ts":"2026-11-20T11:55:16Z","epoch_ms":1795175716304,"scenario":"snapshot-restore","event":"end","detail":"PASS in 17003ms"}

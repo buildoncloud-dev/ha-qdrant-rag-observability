@@ -1,6 +1,6 @@
 PASS|dr_demo holds 2000 points (got '2000', want >= 2000)
 PASS|located the pod that owns the shard (qdrant-2)
-PASS|collection snapshot created (dr_demo-4060793893302193-2026-11-20-11-24-15-0.snapshot)
+PASS|collection snapshot created (dr_demo-4060793893302193-2026-11-20-11-55-03-0.snapshot)
 PASS|snapshot file present on the CSI volume
 PASS|snapshot file is not suspiciously small (7866368 bytes) (got '7866368', want >= 100000)
 PASS|VolumeSnapshot of qdrant-snapshots-qdrant-2 readyToUse (got '1', want '1')

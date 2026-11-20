@@ -10,3 +10,5 @@
 {"target": "bench_binary", "ref": "bench_float32", "k": 10, "queries": 40, "recall_at_k": 0.885, "recall_min": 0.2, "latency_ms_p50": 2.922, "latency_ms_p95": 3.497}
 {"target": "bench_scalar", "ref": "bench_float32", "k": 10, "queries": 100, "recall_at_k": 0.905, "recall_min": 0.7, "latency_ms_p50": 4.175, "latency_ms_p95": 4.611}
 {"target": "bench_binary", "ref": "bench_float32", "k": 10, "queries": 100, "recall_at_k": 0.892, "recall_min": 0.2, "latency_ms_p50": 2.475, "latency_ms_p95": 2.928}
+{"target": "bench_scalar", "ref": "bench_float32", "k": 10, "queries": 100, "recall_at_k": 0.907, "recall_min": 0.8, "latency_ms_p50": 4.157, "latency_ms_p95": 4.589}
+{"target": "bench_binary", "ref": "bench_float32", "k": 10, "queries": 100, "recall_at_k": 0.89, "recall_min": 0.2, "latency_ms_p50": 2.771, "latency_ms_p95": 3.226}
