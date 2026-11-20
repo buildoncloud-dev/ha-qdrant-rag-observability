@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-11-20T11:08:10Z",
+  "host": "DESKTOP-OU1GD19",
+  "kernel": "5.15.153.1-microsoft-standard-WSL2",
+  "mem_total_gb": 31,
+  "cpu": 20,
+  "disk_free_gb": 73,
+  "versions": {
+    "kind": "v0.24.0",
+    "node_image": "kindest/node:v1.31.0",
+    "kubectl": "v1.36.1",
+    "helm": "v3.16.4+g7877b45",
+    "docker": "29.9.3",
+    "python": "Python 3.10.12"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "bench_float32": 3969024,
-  "bench_scalar": 4079616,
-  "bench_binary": 4562944
+  "bench_float32": 163229696,
+  "bench_scalar": 163221504,
+  "bench_binary": 165154816
 }

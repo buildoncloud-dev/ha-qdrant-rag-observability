@@ -26,6 +26,7 @@ class Qdrant:
         self._client = httpx.AsyncClient(base_url=base_url, headers=headers, timeout=timeout)
         self.retries = retries
         self.query_timeout_s = int(os.getenv("QDRANT_QUERY_TIMEOUT_S", "3"))
+        self.oversampling = float(os.getenv("QUERY_OVERSAMPLING", "2.0"))
 
     async def close(self) -> None:
         await self._client.aclose()
@@ -104,7 +105,11 @@ class Qdrant:
     ) -> List[Dict[str, Any]]:
         params: Dict[str, Any] = {"exact": exact}
         if rescore:
-            params["quantization"] = {"rescore": True}
+            # Rescoring only re-ranks the candidates the quantized index returned; with the
+            # default oversampling of 1.0 that pool is exactly `limit`, so the originals cannot
+            # rescue anything outside top-k. 2.0 is the documented trade (2x candidates, better
+            # recall) and is what the benchmark measures.
+            params["quantization"] = {"rescore": True, "oversampling": self.oversampling}
         body = {"query": vector, "limit": limit, "with_payload": with_payload, "params": params}
         # `timeout` is a Qdrant REST query parameter (seconds). Without it a request routed to a
         # peer that just died can hang until the HTTP client timeout, which turns a 50ms query

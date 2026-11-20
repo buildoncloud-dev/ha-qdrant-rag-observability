@@ -26,7 +26,7 @@ cmd_export() {
     warn "grafana not installed - dashboards exported as JSON only"
     return 0
   fi
-  local pid; pid=$(pf_start observability svc/grafana 13000 80)
+  pf_start observability svc/grafana 13000 80 >/dev/null
   sleep 2
   for f in "${DASH_DIR_REPO}"/*.json; do
     uid=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['uid'])" "$f")
@@ -37,16 +37,20 @@ cmd_export() {
       lines+=("${uid}:HTTP${status}")
     fi
   done
-  # Grafana renders PNGs only with the image-renderer plugin, which this stack does not ship.
-  local render
-  render=$(curl -s -o /dev/null -w '%{http_code}' -u admin:admin \
-    "http://127.0.0.1:13000/render/d-solo/rag-query-latency?panelId=5&width=800&height=300" || echo 000)
+  # Grafana renders PNGs only with the image-renderer plugin. Without it, /render may still
+  # answer 200 with a small placeholder image, so size is checked before claiming a render.
+  local render png="${DASH_DIR}/rag-query-latency.png"
+  render=$(curl -s -o "${png}" -w '%{http_code}' -u admin:admin \
+    "http://127.0.0.1:13000/render/d/rag-query-latency?width=1200&height=700" || echo 000)
+  local png_bytes=0
+  [[ -f "${png}" ]] && png_bytes=$(stat -c%s "${png}" 2>/dev/null || echo 0)
   pf_stop observability svc/grafana
+  if [[ "${render}" != "200" || "${png_bytes}" -lt 60000 ]]; then
+    rm -f "${png}"
+    render="${render} (placeholder or unavailable, ${png_bytes} bytes)"
+  fi
   printf '%s\n' "${lines[@]}" > "${DASH_DIR}/served.txt"
   echo "render_endpoint_http=${render}" >> "${DASH_DIR}/served.txt"
-  if [[ "${render}" == "200" ]]; then
-    curl -s -u admin:admin "http://127.0.0.1:13000/render/d/rag-query-latency?width=1400&height=900" -o "${DASH_DIR}/rag-query-latency.png" || true
-  fi
   ok "dashboards exported to results/dashboards/ ($(grep -c ':served$' "${DASH_DIR}/served.txt" || true) served by Grafana, render endpoint HTTP ${render})"
 }
 

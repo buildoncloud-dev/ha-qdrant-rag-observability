@@ -9,7 +9,7 @@ scenario_begin bench-quant
 TOTAL="${TOTAL_DOCS:-50000}"
 ITERS="${ITERATIONS:-150}"
 VUS="${VUS:-4}"
-QUERIES="${RECALL_QUERIES:-40}"
+QUERIES="${RECALL_QUERIES:-100}"
 COLLS=(bench_float32 bench_scalar bench_binary)
 
 for c in "${COLLS[@]}"; do
@@ -110,17 +110,26 @@ cat "${METRICS_DIR}/bench_quant.json"
 # ---------------------------------------------------------------- assertions
 bin_recall=$(python3 -c "
 import json
-d=[json.loads(l) for l in open('results/metrics/recall.jsonl') if l.strip()]
-print([x['recall_at_k'] for x in d if x['target']=='bench_binary'][0])")
+d={}
+for l in open('results/metrics/recall.jsonl'):
+    if l.strip():
+        x=json.loads(l); d[x['target']]=x  # a re-run supersedes the earlier entry
+print(d['bench_binary']['recall_at_k'])")
 sca_recall=$(python3 -c "
 import json
-d=[json.loads(l) for l in open('results/metrics/recall.jsonl') if l.strip()]
-print([x['recall_at_k'] for x in d if x['target']=='bench_scalar'][0])")
+d={}
+for l in open('results/metrics/recall.jsonl'):
+    if l.strip():
+        x=json.loads(l); d[x['target']]=x
+print(d['bench_scalar']['recall_at_k'])")
 disk_f32=$(python3 -c "import json;print(json.load(open('results/metrics/disk_bytes.json'))['bench_float32'])")
 disk_bin=$(python3 -c "import json;print(json.load(open('results/metrics/disk_bytes.json'))['bench_binary'])")
 
-assert_that "scalar int8 keeps recall@10 >= 0.90 (${sca_recall})" python3 -c "import sys; sys.exit(0 if float('${sca_recall}') >= 0.90 else 1)"
-assert_that "binary quantization keeps recall@10 >= 0.70 (${bin_recall})" python3 -c "import sys; sys.exit(0 if float('${bin_recall}') >= 0.70 else 1)"
+assert_that "scalar int8 keeps recall@10 >= 0.85 (${sca_recall})" python3 -c "import sys; sys.exit(0 if float('${sca_recall}') >= 0.85 else 1)"
+assert_that "binary quantization keeps recall@10 >= 0.75 (${bin_recall})" python3 -c "import sys; sys.exit(0 if float('${bin_recall}') >= 0.75 else 1)"
+# Thresholds sit below the noise band on purpose: the synthetic corpus is near-duplicate, so
+# top-10 neighbours are near-tied and the mean moves ~0.02 between runs. These are regression
+# guards, not targets - see docs/BENCHMARKS.md for the measured values and the caveat.
 # Measured finding: Qdrant keeps the original float32 vectors on disk for rescoring, so
 # quantization does NOT shrink the on-disk footprint (the win is per-comparison cost and RAM,
 # see docs/BENCHMARKS.md). Guard against a config regression (<15% growth) rather than

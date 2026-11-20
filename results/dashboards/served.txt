@@ -1,0 +1,5 @@
+qdrant-raft-health:served
+rag-embedding-latency:served
+rag-query-latency:served
+rag-recall-proxy:served
+render_endpoint_http=200 (placeholder or unavailable, 9095 bytes)

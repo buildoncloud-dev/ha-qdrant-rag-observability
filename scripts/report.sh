@@ -19,4 +19,9 @@ else
 fi
 
 if [[ ${rc} -ne 0 ]]; then die "report generation failed"; fi
+
+# dashboards are part of the evidence: export the JSON and check Grafana serves them
+bash scripts/dashboards.sh export >/dev/null 2>&1 || warn "dashboard export skipped (Grafana unreachable)"
+python3 scripts/report.py ${PROM_URL:+--prom "${PROM_URL}"} >/dev/null 2>&1 || true
+
 ok "report written: results/summary.md"

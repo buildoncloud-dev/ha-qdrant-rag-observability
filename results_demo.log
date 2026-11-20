@@ -1,0 +1,162 @@
+==> running scenario smoke (log: results/logs/scenario-smoke-20261120T103725Z.log)
+==> scenario smoke - started 2026-11-20T10:37:25Z
+ ok  assert: 4 nodes Ready (1 control plane + 3 workers) (got '4', want '4')
+ ok  assert: 3 Qdrant pods ready (got '3', want '3')
+ ok  assert: Qdrant replicas spread over 3 distinct nodes (got '3', want '3')
+ ok  assert: PDB maxUnavailable=1 (got '1', want '1')
+ ok  assert: Raft group has 3 peers (got '3', want '3')
+ ok  assert: Raft has an elected leader (4701216079972130)
+ ok  assert: cluster reports a raft role (Leader)
+ ok  assert: bench_float32: 3 shards (got '3', want '3')
+ ok  assert: bench_float32: replication factor 2 (got '2', want '2')
+ ok  assert: bench_float32: status green (got 'green', want 'green')
+ ok  assert: bench_scalar: 3 shards (got '3', want '3')
+ ok  assert: bench_scalar: replication factor 2 (got '2', want '2')
+ ok  assert: bench_scalar: status green (got 'green', want 'green')
+ ok  assert: bench_binary: 3 shards (got '3', want '3')
+ ok  assert: bench_binary: replication factor 2 (got '2', want '2')
+ ok  assert: bench_binary: status green (got 'green', want 'green')
+ ok  assert: ingest wrote 200 docs x 3 collections (got '600', want >= 600)
+ ok  assert: bench_float32: 200 points indexed (got '1', want '1')
+ ok  assert: bench_scalar: 200 points indexed (got '1', want '1')
+ ok  assert: bench_binary: 200 points indexed (got '1', want '1')
+ ok  assert: search returns 5 hits (got '5', want '5')
+ ok  assert: hits carry payload text (got '1', want '1')
+ ok  assert: answer is non-empty (got '151', want >= 20)
+ ok  assert: answer cites retrieved contexts (got '5', want >= 1)
+ ok  assert: Prometheus scrapes all 8 app targets (got '8', want '8')
+ ok  assert: Qdrant exposes 3 raft peers in metrics (got '3', want '3')
+ ok  assert: embedding latency histograms present (got '1', want >= 1)
+ ok  assert: trace contains embed -> search -> generate across services (got '0', want '0')
+ ok  scenario smoke: PASS (17.3s, 28 assertions)
+==> running scenario ingest-load (log: results/logs/scenario-ingest-load-20261120T103725Z.log)
+==> scenario ingest-load - started 2026-11-20T10:37:44Z
+==> ingesting 50000 docs (batch 64, 8 VUs) into bench_float32, bench_scalar, bench_binary
+ ok  assert: k6 ingest job completed every batch (got '1', want '1')
+ ok  assert: failed ingest requests under 1% (0)
+ ok  assert: bench_float32: 50000 points present (got '1', want '1')
+ ok  assert: bench_scalar: 50000 points present (got '1', want '1')
+ ok  assert: bench_binary: 50000 points present (got '1', want '1')
+ ok  assert: bench_float32: optimiser finished (green) (got 'green', want 'green')
+ ok  assert: bench_scalar: optimiser finished (green) (got 'green', want 'green')
+ ok  assert: bench_binary: optimiser finished (green) (got 'green', want 'green')
+ ok  scenario ingest-load: PASS (277.8s, 8 assertions)
+==> running scenario bench-quant (log: results/logs/scenario-bench-quant-20261120T103725Z.log)
+==> scenario bench-quant - started 2026-11-20T10:42:23Z
+ ok  all collections hold at least 50000 points
+==> k6 vector-search latency per collection (150 iterations x 4 VUs, k=10)
+==> k6 end-to-end search latency per collection (embedding included)
+==> recall@10 for bench_scalar against exact brute force on bench_float32 (40 queries)
+{"target": "bench_scalar", "ref": "bench_float32", "k": 10, "queries": 40, "recall_at_k": 0.9025, "recall_min": 0.8, "latency_ms_p50": 4.657, "latency_ms_p95": 5.114}
+==> recall@10 for bench_binary against exact brute force on bench_float32 (40 queries)
+{"target": "bench_binary", "ref": "bench_float32", "k": 10, "queries": 40, "recall_at_k": 0.87, "recall_min": 0.2, "latency_ms_p50": 2.545, "latency_ms_p95": 3.005}
+==> on-disk footprint per collection (allocated blocks, not sparse apparent size)
+{
+  "generated_at": "2026-11-20T10:43:29.610667Z",
+  "vectors": 50000,
+  "dim": 384,
+  "top_k": 10,
+  "rows": [
+    {
+      "collection": "bench_float32",
+      "label": "float32 (baseline)",
+      "vectors": 50000,
+      "dim": 384,
+      "db_p50_ms": 12.62,
+      "db_p95_ms": 15.69,
+      "db_p99_ms": 47.27,
+      "e2e_p50_ms": 30.69,
+      "e2e_p95_ms": 78.2,
+      "recall_at_10": null,
+      "recall_min": null,
+      "disk_bytes": 128434176,
+      "disk_mb": 128.43
+    },
+    {
+      "collection": "bench_scalar",
+      "label": "scalar int8",
+      "vectors": 50000,
+      "dim": 384,
+      "db_p50_ms": 11.95,
+      "db_p95_ms": 19.43,
+      "db_p99_ms": 26.34,
+      "e2e_p50_ms": 69.57,
+      "e2e_p95_ms": 97.69,
+      "recall_at_10": 0.9025,
+      "recall_min": 0.8,
+      "disk_bytes": 128421888,
+      "disk_mb": 128.42
+    },
+    {
+      "collection": "bench_binary",
+      "label": "binary + rescore",
+      "vectors": 50000,
+      "dim": 384,
+      "db_p50_ms": 8.64,
+      "db_p95_ms": 13.35,
+      "db_p99_ms": 21.52,
+      "e2e_p50_ms": 23.41,
+      "e2e_p95_ms": 82.78,
+      "recall_at_10": 0.87,
+      "recall_min": 0.2,
+      "disk_bytes": 130334720,
+      "disk_mb": 130.33
+    }
+  ]
+}
+ ok  assert: scalar int8 keeps recall@10 >= 0.90 (0.9025)
+ ok  assert: binary quantization keeps recall@10 >= 0.70 (0.87)
+ ok  assert: quantization does not blow up disk usage (<15% growth: 130334720 vs 128434176)
+ ok  scenario bench-quant: PASS (65.9s, 3 assertions)
+==> running scenario pod-kill (log: results/logs/scenario-pod-kill-20261120T103725Z.log)
+==> scenario pod-kill - started 2026-11-20T10:43:31Z
+==> starting 20 rps read load for 110s
+ ok  assert: leader resolved from /cluster (qdrant-0)
+==> killing Raft leader qdrant-0 (node rag-ha-worker) with SIGKILL semantics
+ ok  assert: all 3 Qdrant pods ready again (got '1', want '1')
+ ok  assert: a leader exists after the kill (qdrant-2)
+ ok  assert: leader changed after the kill (qdrant-2 != qdrant-0)
+ ok  assert: client failure rate under 0.1% (0)
+ ok  assert: query_failures under 0.1% (0)
+ ok  assert: load actually ran during the outage (2201 requests) (got '2201', want >= 500)
+ ok  assert: raft peers back to 3 (prometheus) (got '3', want '3')
+==> requests=2201 p95=75.124479ms failed=0 retries=0
+ ok  scenario pod-kill: PASS (117.1s, 8 assertions)
+==> running scenario node-drain (log: results/logs/scenario-node-drain-20261120T103725Z.log)
+==> scenario node-drain - started 2026-11-20T10:45:29Z
+==> starting 20 rps read load for 150s
+==> load generator runs on rag-ha-worker2 - picking a different node to drain
+==> draining rag-ha-worker (hosts qdrant-0)
+ ok  assert: at least 2 Qdrant replicas still serving (2) (got '2', want >= 2)
+ ok  assert: raft group still has quorum (3 peers) (got '3', want >= 2)
+ ok  assert: qdrant replica evicted from rag-ha-worker (got '0', want '0')
+ ok  assert: client failure rate under 0.1% during drain (0)
+ ok  assert: query_failures under 0.1% during drain (0)
+ ok  assert: load ran during the drain (3001 requests) (got '3001', want >= 500)
+==> uncordoning rag-ha-worker
+ ok  assert: 3 replicas ready again after uncordon (got '1', want '1')
+ ok  assert: no dead replicas reported after recovery (got '0', want '0')
+ ok  scenario node-drain: PASS (169.1s, 8 assertions)
+==> running scenario snapshot-restore (log: results/logs/scenario-snapshot-restore-20261120T103725Z.log)
+==> scenario snapshot-restore - started 2026-11-20T10:48:19Z
+==> ensuring dr_demo exists (1 shard, 1 replica) with 2000 points
+ ok  assert: dr_demo holds 2000 points (got '2000', want >= 2000)
+ ok  assert: located the pod that owns the shard (qdrant-2)
+==> creating a collection snapshot of dr_demo on qdrant-2
+ ok  assert: collection snapshot created (dr_demo-4060793893302193-2026-11-20-10-48-35-0.snapshot)
+total 7688
+-rw------- 1 1000 3000 7866368 Nov 20 10:48 dr_demo-4060793893302193-2026-11-20-10-48-35-0.snapshot
+-rw-r--r-- 1 1000 3000      64 Nov 20 10:48 dr_demo-4060793893302193-2026-11-20-10-48-35-0.snapshot.checksum
+ ok  assert: snapshot file present on the CSI volume
+ ok  assert: snapshot file is not suspiciously small (7866368 bytes) (got '7866368', want >= 100000)
+ ok  assert: VolumeSnapshot of qdrant-snapshots-qdrant-2 readyToUse (got '1', want '1')
+ ok  assert: snapshot reports a restore size (2Gi)
+ ok  assert: snapshot node resolved (rag-ha-worker3)
+job.batch/restore-snapshot condition met
+ ok  assert: restored collection holds exactly 2000 points (got '2000', want '2000')
+ ok  assert: restored collection answers a query (got '5', want '5')
+ ok  scenario snapshot-restore: PASS (28.6s, 10 assertions)
+summary: results/summary.md (6 scenarios)
+ ok  report written: results/summary.md
+ ok  all scenarios passed
+DEMO_RC=0

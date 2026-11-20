@@ -1,0 +1,1197 @@
+{
+  "generated_at": "2026-11-20T11:29:31Z",
+  "host": {
+    "generated_at": "2026-11-20T11:08:10Z",
+    "host": "DESKTOP-OU1GD19",
+    "kernel": "5.15.153.1-microsoft-standard-WSL2",
+    "mem_total_gb": 31,
+    "cpu": 20,
+    "disk_free_gb": 73,
+    "versions": {
+      "kind": "v0.24.0",
+      "node_image": "kindest/node:v1.31.0",
+      "kubectl": "v1.36.1",
+      "helm": "v3.16.4+g7877b45",
+      "docker": "29.9.3",
+      "python": "Python 3.10.12"
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": "smoke",
+      "status": "PASS",
+      "duration_ms": 18005,
+      "started_at": "2026-11-20T11:12:45Z",
+      "assertions_passed": 28,
+      "assertions_failed": 0,
+      "reason": ""
+    },
+    {
+      "scenario": "ingest-load",
+      "status": "PASS",
+      "duration_ms": 277495,
+      "started_at": "2026-11-20T11:13:04Z",
+      "assertions_passed": 8,
+      "assertions_failed": 0,
+      "reason": ""
+    },
+    {
+      "scenario": "bench-quant",
+      "status": "PASS",
+      "duration_ms": 67423,
+      "started_at": "2026-11-20T11:27:38Z",
+      "assertions_passed": 3,
+      "assertions_failed": 0,
+      "reason": ""
+    },
+    {
+      "scenario": "pod-kill",
+      "status": "PASS",
+      "duration_ms": 117076,
+      "started_at": "2026-11-20T11:18:56Z",
+      "assertions_passed": 8,
+      "assertions_failed": 0,
+      "reason": ""
+    },
+    {
+      "scenario": "node-drain",
+      "status": "PASS",
+      "duration_ms": 190897,
+      "started_at": "2026-11-20T11:20:54Z",
+      "assertions_passed": 8,
+      "assertions_failed": 0,
+      "reason": ""
+    },
+    {
+      "scenario": "snapshot-restore",
+      "status": "PASS",
+      "duration_ms": 22291,
+      "started_at": "2026-11-20T11:24:07Z",
+      "assertions_passed": 10,
+      "assertions_failed": 0,
+      "reason": ""
+    }
+  ],
+  "timings": [
+    {
+      "phase": "cluster",
+      "status": "ok",
+      "seconds": 38.8,
+      "finished_at": "2026-11-20T10:28:46Z",
+      "budget_s": 180,
+      "over_budget": false
+    },
+    {
+      "phase": "images",
+      "status": "ok",
+      "seconds": 14.4,
+      "finished_at": "2026-11-20T10:29:00Z",
+      "budget_s": 300,
+      "over_budget": false
+    },
+    {
+      "phase": "storage",
+      "status": "ok",
+      "seconds": 96.1,
+      "finished_at": "2026-11-20T10:30:36Z",
+      "budget_s": 180,
+      "over_budget": false
+    },
+    {
+      "phase": "qdrant",
+      "status": "ok",
+      "seconds": 36.3,
+      "finished_at": "2026-11-20T10:31:13Z",
+      "budget_s": 240,
+      "over_budget": false
+    },
+    {
+      "phase": "observability",
+      "status": "ok",
+      "seconds": 112.0,
+      "finished_at": "2026-11-20T10:33:05Z",
+      "budget_s": 300,
+      "over_budget": false
+    },
+    {
+      "phase": "apps",
+      "status": "ok",
+      "seconds": 6.9,
+      "finished_at": "2026-11-20T10:33:12Z",
+      "budget_s": 180,
+      "over_budget": false
+    },
+    {
+      "phase": "collections",
+      "status": "ok",
+      "seconds": 4.4,
+      "finished_at": "2026-11-20T10:33:16Z",
+      "budget_s": 60,
+      "over_budget": false
+    },
+    {
+      "phase": "up-total",
+      "status": "ok",
+      "seconds": 309.0,
+      "finished_at": "2026-11-20T10:33:16Z",
+      "budget_s": null,
+      "over_budget": false
+    }
+  ],
+  "bench": {
+    "generated_at": "2026-11-20T11:28:45.547557Z",
+    "vectors": 50000,
+    "dim": 384,
+    "top_k": 10,
+    "rows": [
+      {
+        "collection": "bench_float32",
+        "label": "float32 (baseline)",
+        "vectors": 50000,
+        "dim": 384,
+        "db_p50_ms": 13.46,
+        "db_p95_ms": 17.39,
+        "db_p99_ms": 31.53,
+        "e2e_p50_ms": 33.88,
+        "e2e_p95_ms": 77.45,
+        "recall_at_10": null,
+        "recall_min": null,
+        "disk_bytes": 163229696,
+        "disk_mb": 163.23
+      },
+      {
+        "collection": "bench_scalar",
+        "label": "scalar int8",
+        "vectors": 50000,
+        "dim": 384,
+        "db_p50_ms": 14.36,
+        "db_p95_ms": 21.68,
+        "db_p99_ms": 42.3,
+        "e2e_p50_ms": 45.82,
+        "e2e_p95_ms": 86.71,
+        "recall_at_10": 0.905,
+        "recall_min": 0.7,
+        "disk_bytes": 163221504,
+        "disk_mb": 163.22
+      },
+      {
+        "collection": "bench_binary",
+        "label": "binary + rescore",
+        "vectors": 50000,
+        "dim": 384,
+        "db_p50_ms": 7.66,
+        "db_p95_ms": 12.09,
+        "db_p99_ms": 17.31,
+        "e2e_p50_ms": 21.41,
+        "e2e_p95_ms": 81.62,
+        "recall_at_10": 0.892,
+        "recall_min": 0.2,
+        "disk_bytes": 165154816,
+        "disk_mb": 165.15
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "scenario": "smoke",
+      "metric": "raft_peers",
+      "value": 3,
+      "unit": "peers",
+      "extra": {},
+      "ts": "2026-11-20T10:37:28Z"
+    },
+    {
+      "scenario": "smoke",
+      "metric": "search_e2e_ms",
+      "value": 11.42,
+      "unit": "ms",
+      "extra": {},
+      "ts": "2026-11-20T10:37:34Z"
+    },
+    {
+      "scenario": "smoke",
+      "metric": "answer_generate_ms",
+      "value": 42.41,
+      "unit": "ms",
+      "extra": {},
+      "ts": "2026-11-20T10:37:34Z"
+    },
+    {
+      "scenario": "smoke",
+      "metric": "trace_span_count",
+      "value": 6,
+      "unit": "spans",
+      "extra": {},
+      "ts": "2026-11-20T10:37:43Z"
+    },
+    {
+      "scenario": "ingest-load",
+      "metric": "k6_ingest_wall_seconds",
+      "value": 273,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:42:18Z"
+    },
+    {
+      "scenario": "ingest-load",
+      "metric": "ingested_points",
+      "value": 50000,
+      "unit": "points",
+      "extra": {
+        "collection": "bench_float32"
+      },
+      "ts": "2026-11-20T10:42:19Z"
+    },
+    {
+      "scenario": "ingest-load",
+      "metric": "ingested_points",
+      "value": 50000,
+      "unit": "points",
+      "extra": {
+        "collection": "bench_scalar"
+      },
+      "ts": "2026-11-20T10:42:19Z"
+    },
+    {
+      "scenario": "ingest-load",
+      "metric": "ingested_points",
+      "value": 50000,
+      "unit": "points",
+      "extra": {
+        "collection": "bench_binary"
+      },
+      "ts": "2026-11-20T10:42:20Z"
+    },
+    {
+      "scenario": "ingest-load",
+      "metric": "ingest_docs_per_second",
+      "value": 182.7,
+      "unit": "docs/s",
+      "extra": {},
+      "ts": "2026-11-20T10:42:20Z"
+    },
+    {
+      "scenario": "ingest-load",
+      "metric": "ingest_p95_ms",
+      "value": 3233.6988374499997,
+      "unit": "ms",
+      "extra": {},
+      "ts": "2026-11-20T10:42:20Z"
+    },
+    {
+      "scenario": "ingest-load",
+      "metric": "ingest_wall_seconds",
+      "value": 273.6,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:42:20Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_vec-bench-float32_wall_seconds",
+      "value": 5,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:42:32Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_vec-bench-scalar_wall_seconds",
+      "value": 8,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:42:40Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_vec-bench-binary_wall_seconds",
+      "value": 5,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:42:45Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_e2e-bench-float32_wall_seconds",
+      "value": 12,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:42:58Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_e2e-bench-scalar_wall_seconds",
+      "value": 14,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:43:13Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_e2e-bench-binary_wall_seconds",
+      "value": 9,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:43:24Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "collection_disk_bytes",
+      "value": 128434176,
+      "unit": "bytes",
+      "extra": {
+        "collection": "bench_float32",
+        "method": "du -sk (allocated)"
+      },
+      "ts": "2026-11-20T10:43:26Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "collection_disk_bytes",
+      "value": 128421888,
+      "unit": "bytes",
+      "extra": {
+        "collection": "bench_scalar",
+        "method": "du -sk (allocated)"
+      },
+      "ts": "2026-11-20T10:43:27Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "collection_disk_bytes",
+      "value": 130334720,
+      "unit": "bytes",
+      "extra": {
+        "collection": "bench_binary",
+        "method": "du -sk (allocated)"
+      },
+      "ts": "2026-11-20T10:43:27Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "qdrant_rss_bytes",
+      "value": 464330752,
+      "unit": "bytes",
+      "extra": {
+        "scope": "cluster"
+      },
+      "ts": "2026-11-20T10:43:29Z"
+    },
+    {
+      "scenario": "pod-kill",
+      "metric": "pod_kill_recovery_seconds",
+      "value": 17.9,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:44:11Z"
+    },
+    {
+      "scenario": "pod-kill",
+      "metric": "k6_resilient_wall_seconds",
+      "value": 113,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:45:25Z"
+    },
+    {
+      "scenario": "pod-kill",
+      "metric": "pod_kill_failure_rate",
+      "value": 0,
+      "unit": "ratio",
+      "extra": {},
+      "ts": "2026-11-20T10:45:26Z"
+    },
+    {
+      "scenario": "pod-kill",
+      "metric": "pod_kill_iterations",
+      "value": 2201,
+      "unit": "requests",
+      "extra": {},
+      "ts": "2026-11-20T10:45:26Z"
+    },
+    {
+      "scenario": "pod-kill",
+      "metric": "pod_kill_qdrant_retries",
+      "value": 0,
+      "unit": "retries",
+      "extra": {},
+      "ts": "2026-11-20T10:45:28Z"
+    },
+    {
+      "scenario": "node-drain",
+      "metric": "node_drain_seconds",
+      "value": 5.3,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:45:56Z"
+    },
+    {
+      "scenario": "node-drain",
+      "metric": "k6_resilient_wall_seconds",
+      "value": 153,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:48:04Z"
+    },
+    {
+      "scenario": "node-drain",
+      "metric": "node_drain_failure_rate",
+      "value": 0,
+      "unit": "ratio",
+      "extra": {},
+      "ts": "2026-11-20T10:48:04Z"
+    },
+    {
+      "scenario": "node-drain",
+      "metric": "node_drain_iterations",
+      "value": 3001,
+      "unit": "requests",
+      "extra": {},
+      "ts": "2026-11-20T10:48:04Z"
+    },
+    {
+      "scenario": "node-drain",
+      "metric": "node_drain_full_recovery_seconds",
+      "value": 144.8,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:48:16Z"
+    },
+    {
+      "scenario": "snapshot-restore",
+      "metric": "snapshot_create_seconds",
+      "value": 15.2,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:48:36Z"
+    },
+    {
+      "scenario": "snapshot-restore",
+      "metric": "snapshot_file_bytes",
+      "value": 7866368,
+      "unit": "bytes",
+      "extra": {},
+      "ts": "2026-11-20T10:48:36Z"
+    },
+    {
+      "scenario": "snapshot-restore",
+      "metric": "csi_snapshot_seconds",
+      "value": 2.8,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:48:39Z"
+    },
+    {
+      "scenario": "snapshot-restore",
+      "metric": "restore_seconds",
+      "value": 7.3,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:48:47Z"
+    },
+    {
+      "scenario": "snapshot-restore",
+      "metric": "restore_rto_seconds",
+      "value": 26.5,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:48:47Z"
+    },
+    {
+      "scenario": "snapshot-restore",
+      "metric": "restored_points",
+      "value": 2000,
+      "unit": "points",
+      "extra": {},
+      "ts": "2026-11-20T10:48:47Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_vec-bench-float32_wall_seconds",
+      "value": 12,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:53:12Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_vec-bench-scalar_wall_seconds",
+      "value": 5,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:53:17Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_vec-bench-binary_wall_seconds",
+      "value": 5,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:53:23Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_e2e-bench-float32_wall_seconds",
+      "value": 12,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:53:36Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_e2e-bench-scalar_wall_seconds",
+      "value": 11,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:53:49Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_e2e-bench-binary_wall_seconds",
+      "value": 10,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:53:59Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "collection_disk_bytes",
+      "value": 128221184,
+      "unit": "bytes",
+      "extra": {
+        "collection": "bench_float32",
+        "method": "du -sk (allocated)"
+      },
+      "ts": "2026-11-20T10:54:02Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "collection_disk_bytes",
+      "value": 128204800,
+      "unit": "bytes",
+      "extra": {
+        "collection": "bench_scalar",
+        "method": "du -sk (allocated)"
+      },
+      "ts": "2026-11-20T10:54:02Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "collection_disk_bytes",
+      "value": 130109440,
+      "unit": "bytes",
+      "extra": {
+        "collection": "bench_binary",
+        "method": "du -sk (allocated)"
+      },
+      "ts": "2026-11-20T10:54:02Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "qdrant_rss_bytes",
+      "value": 468099072,
+      "unit": "bytes",
+      "extra": {
+        "scope": "cluster"
+      },
+      "ts": "2026-11-20T10:54:04Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_vec-bench-float32_wall_seconds",
+      "value": 7,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:55:52Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_vec-bench-scalar_wall_seconds",
+      "value": 7,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:56:00Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_vec-bench-binary_wall_seconds",
+      "value": 5,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:56:06Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_e2e-bench-float32_wall_seconds",
+      "value": 12,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:56:18Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_e2e-bench-scalar_wall_seconds",
+      "value": 10,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:56:29Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_e2e-bench-binary_wall_seconds",
+      "value": 9,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:56:40Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "collection_disk_bytes",
+      "value": 128221184,
+      "unit": "bytes",
+      "extra": {
+        "collection": "bench_float32",
+        "method": "du -sk (allocated)"
+      },
+      "ts": "2026-11-20T10:56:42Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "collection_disk_bytes",
+      "value": 128204800,
+      "unit": "bytes",
+      "extra": {
+        "collection": "bench_scalar",
+        "method": "du -sk (allocated)"
+      },
+      "ts": "2026-11-20T10:56:43Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "collection_disk_bytes",
+      "value": 130109440,
+      "unit": "bytes",
+      "extra": {
+        "collection": "bench_binary",
+        "method": "du -sk (allocated)"
+      },
+      "ts": "2026-11-20T10:56:43Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "qdrant_rss_bytes",
+      "value": 469716992,
+      "unit": "bytes",
+      "extra": {
+        "scope": "cluster"
+      },
+      "ts": "2026-11-20T10:56:45Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_vec-bench-float32_wall_seconds",
+      "value": 9,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:57:16Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_vec-bench-scalar_wall_seconds",
+      "value": 10,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:57:26Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_vec-bench-binary_wall_seconds",
+      "value": 7,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:57:35Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_e2e-bench-float32_wall_seconds",
+      "value": 19,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:57:54Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_e2e-bench-scalar_wall_seconds",
+      "value": 16,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:58:11Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_e2e-bench-binary_wall_seconds",
+      "value": 14,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T10:58:26Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "collection_disk_bytes",
+      "value": 128221184,
+      "unit": "bytes",
+      "extra": {
+        "collection": "bench_float32",
+        "method": "du -sk (allocated)"
+      },
+      "ts": "2026-11-20T10:58:30Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "collection_disk_bytes",
+      "value": 128204800,
+      "unit": "bytes",
+      "extra": {
+        "collection": "bench_scalar",
+        "method": "du -sk (allocated)"
+      },
+      "ts": "2026-11-20T10:58:30Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "collection_disk_bytes",
+      "value": 130109440,
+      "unit": "bytes",
+      "extra": {
+        "collection": "bench_binary",
+        "method": "du -sk (allocated)"
+      },
+      "ts": "2026-11-20T10:58:30Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "qdrant_rss_bytes",
+      "value": 470839296,
+      "unit": "bytes",
+      "extra": {
+        "scope": "cluster"
+      },
+      "ts": "2026-11-20T10:58:33Z"
+    },
+    {
+      "scenario": "smoke",
+      "metric": "raft_peers",
+      "value": 3,
+      "unit": "peers",
+      "extra": {},
+      "ts": "2026-11-20T11:12:48Z"
+    },
+    {
+      "scenario": "smoke",
+      "metric": "search_e2e_ms",
+      "value": 17.49,
+      "unit": "ms",
+      "extra": {},
+      "ts": "2026-11-20T11:12:54Z"
+    },
+    {
+      "scenario": "smoke",
+      "metric": "answer_generate_ms",
+      "value": 27.51,
+      "unit": "ms",
+      "extra": {},
+      "ts": "2026-11-20T11:12:55Z"
+    },
+    {
+      "scenario": "smoke",
+      "metric": "trace_span_count",
+      "value": 6,
+      "unit": "spans",
+      "extra": {},
+      "ts": "2026-11-20T11:13:03Z"
+    },
+    {
+      "scenario": "ingest-load",
+      "metric": "k6_ingest_wall_seconds",
+      "value": 272,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:17:38Z"
+    },
+    {
+      "scenario": "ingest-load",
+      "metric": "ingested_points",
+      "value": 50000,
+      "unit": "points",
+      "extra": {
+        "collection": "bench_float32"
+      },
+      "ts": "2026-11-20T11:17:39Z"
+    },
+    {
+      "scenario": "ingest-load",
+      "metric": "ingested_points",
+      "value": 50000,
+      "unit": "points",
+      "extra": {
+        "collection": "bench_scalar"
+      },
+      "ts": "2026-11-20T11:17:40Z"
+    },
+    {
+      "scenario": "ingest-load",
+      "metric": "ingested_points",
+      "value": 50000,
+      "unit": "points",
+      "extra": {
+        "collection": "bench_binary"
+      },
+      "ts": "2026-11-20T11:17:40Z"
+    },
+    {
+      "scenario": "ingest-load",
+      "metric": "ingest_docs_per_second",
+      "value": 183.1,
+      "unit": "docs/s",
+      "extra": {},
+      "ts": "2026-11-20T11:17:40Z"
+    },
+    {
+      "scenario": "ingest-load",
+      "metric": "ingest_p95_ms",
+      "value": 3798.3734957999995,
+      "unit": "ms",
+      "extra": {},
+      "ts": "2026-11-20T11:17:40Z"
+    },
+    {
+      "scenario": "ingest-load",
+      "metric": "ingest_wall_seconds",
+      "value": 273.1,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:17:40Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_vec-bench-float32_wall_seconds",
+      "value": 8,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:17:54Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_vec-bench-scalar_wall_seconds",
+      "value": 5,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:18:00Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_vec-bench-binary_wall_seconds",
+      "value": 8,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:18:08Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_e2e-bench-float32_wall_seconds",
+      "value": 12,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:18:21Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_e2e-bench-scalar_wall_seconds",
+      "value": 14,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:18:36Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_e2e-bench-binary_wall_seconds",
+      "value": 12,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:18:49Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "collection_disk_bytes",
+      "value": 163229696,
+      "unit": "bytes",
+      "extra": {
+        "collection": "bench_float32",
+        "method": "du -sk (allocated)"
+      },
+      "ts": "2026-11-20T11:18:51Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "collection_disk_bytes",
+      "value": 163221504,
+      "unit": "bytes",
+      "extra": {
+        "collection": "bench_scalar",
+        "method": "du -sk (allocated)"
+      },
+      "ts": "2026-11-20T11:18:51Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "collection_disk_bytes",
+      "value": 165154816,
+      "unit": "bytes",
+      "extra": {
+        "collection": "bench_binary",
+        "method": "du -sk (allocated)"
+      },
+      "ts": "2026-11-20T11:18:52Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "qdrant_rss_bytes",
+      "value": 489390080,
+      "unit": "bytes",
+      "extra": {
+        "scope": "cluster"
+      },
+      "ts": "2026-11-20T11:18:54Z"
+    },
+    {
+      "scenario": "pod-kill",
+      "metric": "pod_kill_recovery_seconds",
+      "value": 47.0,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:20:06Z"
+    },
+    {
+      "scenario": "pod-kill",
+      "metric": "k6_resilient_wall_seconds",
+      "value": 113,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:20:50Z"
+    },
+    {
+      "scenario": "pod-kill",
+      "metric": "pod_kill_failure_rate",
+      "value": 0,
+      "unit": "ratio",
+      "extra": {},
+      "ts": "2026-11-20T11:20:50Z"
+    },
+    {
+      "scenario": "pod-kill",
+      "metric": "pod_kill_iterations",
+      "value": 2201,
+      "unit": "requests",
+      "extra": {},
+      "ts": "2026-11-20T11:20:50Z"
+    },
+    {
+      "scenario": "pod-kill",
+      "metric": "pod_kill_qdrant_retries",
+      "value": 0,
+      "unit": "retries",
+      "extra": {},
+      "ts": "2026-11-20T11:20:53Z"
+    },
+    {
+      "scenario": "node-drain",
+      "metric": "node_drain_seconds",
+      "value": 6.3,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:21:23Z"
+    },
+    {
+      "scenario": "node-drain",
+      "metric": "k6_resilient_wall_seconds",
+      "value": 155,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:23:32Z"
+    },
+    {
+      "scenario": "node-drain",
+      "metric": "node_drain_failure_rate",
+      "value": 0,
+      "unit": "ratio",
+      "extra": {},
+      "ts": "2026-11-20T11:23:32Z"
+    },
+    {
+      "scenario": "node-drain",
+      "metric": "node_drain_iterations",
+      "value": 3001,
+      "unit": "requests",
+      "extra": {},
+      "ts": "2026-11-20T11:23:32Z"
+    },
+    {
+      "scenario": "node-drain",
+      "metric": "node_drain_full_recovery_seconds",
+      "value": 166.3,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:24:03Z"
+    },
+    {
+      "scenario": "snapshot-restore",
+      "metric": "snapshot_create_seconds",
+      "value": 6.9,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:24:16Z"
+    },
+    {
+      "scenario": "snapshot-restore",
+      "metric": "snapshot_file_bytes",
+      "value": 7866368,
+      "unit": "bytes",
+      "extra": {},
+      "ts": "2026-11-20T11:24:16Z"
+    },
+    {
+      "scenario": "snapshot-restore",
+      "metric": "csi_snapshot_seconds",
+      "value": 3.1,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:24:19Z"
+    },
+    {
+      "scenario": "snapshot-restore",
+      "metric": "restore_seconds",
+      "value": 7.3,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:24:28Z"
+    },
+    {
+      "scenario": "snapshot-restore",
+      "metric": "restore_rto_seconds",
+      "value": 19.1,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:24:28Z"
+    },
+    {
+      "scenario": "snapshot-restore",
+      "metric": "restored_points",
+      "value": 2000,
+      "unit": "points",
+      "extra": {},
+      "ts": "2026-11-20T11:24:28Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_vec-bench-float32_wall_seconds",
+      "value": 8,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:27:50Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_vec-bench-scalar_wall_seconds",
+      "value": 5,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:27:56Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_vec-bench-binary_wall_seconds",
+      "value": 5,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:28:02Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_e2e-bench-float32_wall_seconds",
+      "value": 10,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:28:13Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_e2e-bench-scalar_wall_seconds",
+      "value": 13,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:28:27Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "k6_e2e-bench-binary_wall_seconds",
+      "value": 9,
+      "unit": "s",
+      "extra": {},
+      "ts": "2026-11-20T11:28:38Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "collection_disk_bytes",
+      "value": 163229696,
+      "unit": "bytes",
+      "extra": {
+        "collection": "bench_float32",
+        "method": "du -sk (allocated)"
+      },
+      "ts": "2026-11-20T11:28:42Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "collection_disk_bytes",
+      "value": 163221504,
+      "unit": "bytes",
+      "extra": {
+        "collection": "bench_scalar",
+        "method": "du -sk (allocated)"
+      },
+      "ts": "2026-11-20T11:28:42Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "collection_disk_bytes",
+      "value": 165154816,
+      "unit": "bytes",
+      "extra": {
+        "collection": "bench_binary",
+        "method": "du -sk (allocated)"
+      },
+      "ts": "2026-11-20T11:28:43Z"
+    },
+    {
+      "scenario": "bench-quant",
+      "metric": "qdrant_rss_bytes",
+      "value": 454627328,
+      "unit": "bytes",
+      "extra": {
+        "scope": "cluster"
+      },
+      "ts": "2026-11-20T11:28:45Z"
+    }
+  ],
+  "dashboards": {
+    "qdrant-raft-health": "served",
+    "rag-embedding-latency": "served",
+    "rag-query-latency": "served",
+    "rag-recall-proxy": "served",
+    "render_endpoint_http": "200 (placeholder or unavailable, 9095 bytes)"
+  },
+  "peak": {
+    "memory_bytes": null,
+    "cpu_cores": null
+  }
+}

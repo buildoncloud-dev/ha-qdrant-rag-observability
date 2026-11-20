@@ -34,12 +34,9 @@ cmd_ensure() {
 
   # assert the embedding provider is the ONNX model and not the fallback
   local provider
-  provider=$(kubectl -n rag exec deploy/rag-api -- python - <<'PY' 2>/dev/null
+  provider=$(kubectl -n rag exec deploy/rag-api -- python -c "
 import json, urllib.request
-print(json.load(urllib.request.urlopen("http://embedding.rag.svc.cluster.local:8080/healthz", timeout=5))["provider"])
-PY
-)
-  provider=$(echo "${provider}" | tr -d '\r' | tail -1)
+print(json.load(urllib.request.urlopen('http://embedding.rag.svc.cluster.local:8080/healthz', timeout=5))['provider'])" 2>/dev/null | tr -d '\r' | tail -1)
   if [[ "${provider}" == "onnx" ]]; then
     ok "embedding provider: onnx (MiniLM-L6-v2, 384d)"
   else

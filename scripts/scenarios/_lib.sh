@@ -140,7 +140,6 @@ ${env_yaml}          resources:
         - name: scripts
           configMap: {name: k6-scripts}
 EOF
-  K6_START_MS=$(now_ms)
   K6_START_S=${SECONDS}
 }
 
@@ -177,7 +176,7 @@ k6_wait() {
   if [[ "${phase}" == "Failed" ]]; then
     warn "k6 ${name} exited non-zero: a threshold was crossed (see metrics in k6-${name}.json)"
   fi
-  K6_EXIT=0
+  export K6_EXIT=0
   return 0
 }
 

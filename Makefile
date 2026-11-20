@@ -8,7 +8,6 @@ endif
 
 CLUSTER      ?= rag-ha
 SCENARIO     ?=
-COLLECTIONS  ?= 3
 export CLUSTER
 
 SCRIPTS := scripts

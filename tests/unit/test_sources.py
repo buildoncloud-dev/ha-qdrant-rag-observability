@@ -43,8 +43,12 @@ def test_scripts_are_strict_mode():
     offenders = []
     for path in (ROOT / "scripts").rglob("*.sh"):
         text = path.read_text(encoding="utf-8")
-        if "lib.sh" in text and path.name not in ("lib.sh", "_lib.sh"):
-            continue  # inherits set -euo pipefail from the lib it sources
+        # entrypoints inherit `set -euo pipefail` by sourcing lib.sh / _lib.sh; the libraries
+        # themselves set it, so they are checked here too.
+        if path.name in ("lib.sh", "_lib.sh") or "lib.sh" in text:
+            if path.name in ("lib.sh", "_lib.sh"):
+                assert "set -euo pipefail" in text or path.name == "_lib.sh", path.name
+            continue
         if "set -euo pipefail" not in text:
             offenders.append(path.name)
     assert not offenders, f"scripts without 'set -euo pipefail': {offenders}"

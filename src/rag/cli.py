@@ -160,7 +160,7 @@ def cmd_recall(args: argparse.Namespace) -> int:
             t1 = time.perf_counter()
             tgt = client.post(f"{config.QDRANT_URL}/collections/{args.target}/points/query",
                               json={"query": vector, "limit": args.k, "with_payload": False,
-                                    "params": {"quantization": {"rescore": True}}})
+                                    "params": {"quantization": {"rescore": True, "oversampling": args.oversampling}}})
             tgt.raise_for_status()
             tgt_ids = [p["id"] for p in tgt.json()["result"].get("points", [])]
             latencies.append((time.perf_counter() - t1) * 1000)
@@ -287,6 +287,7 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--k", type=int, default=10)
     r.add_argument("--queries", type=int, default=60)
     r.add_argument("--embed-url", default=config.EMBEDDING_URL)
+    r.add_argument("--oversampling", type=float, default=float(config.os.getenv("QUERY_OVERSAMPLING", "2.0")))
     r.set_defaults(func=cmd_recall)
 
     s = sub.add_parser("snapshot")

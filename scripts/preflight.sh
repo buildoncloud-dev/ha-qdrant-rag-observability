@@ -9,7 +9,11 @@ START=${SECONDS}
 FAILED=0
 declare -a ROWS=()
 
-add() { ROWS+=("$1|$2|$3"); [[ "$1" == "fail" ]] && FAILED=$((FAILED + 1)); }
+add() { # NB: an `if` (not `[[ ]] && cmd`) so the function's exit status stays 0 under set -e
+  ROWS+=("$1|$2|$3")
+  if [[ "$1" == "fail" ]]; then FAILED=$((FAILED + 1)); fi
+  return 0
+}
 
 check() { # check <name> <expected> <cmd...>
   local name="$1" expected="$2"; shift 2
@@ -36,11 +40,15 @@ fi
 check "docker daemon" "docker info to succeed" docker info --format '{{.ServerVersion}} {{.NCPU}}cpu {{.Driver}}'
 
 for t in kind kubectl helm jq curl python3 git make; do
-  if command -v "$t" >/dev/null 2>&1; then
-    add ok "tool:$t" "$("$t" --version 2>/dev/null | head -1 | cut -c1-60 || echo present)"
-  else
+  if ! command -v "$t" >/dev/null 2>&1; then
     add fail "tool:$t" "missing from PATH"
+    continue
   fi
+  case "$t" in
+    kubectl) ver=$(kubectl version --client -o json 2>/dev/null | jq -r '.clientVersion.gitVersion // "present"') ;;
+    *)       ver=$("$t" --version 2>/dev/null | head -1 | cut -c1-60 || echo present) ;;
+  esac
+  add ok "tool:$t" "${ver:-present}"
 done
 
 # --- pinned version drift (warn only when newer/older minor, fail on missing anyway)
@@ -58,10 +66,16 @@ if (( avail_gb >= 25 )); then add ok "disk(workspace)" "${avail_gb} GiB free (>=
 # --- cgroup v2 (kind + kubelet)
 if [[ -f /sys/fs/cgroup/cgroup.controllers ]]; then add ok "cgroup" "v2"; else add warn "cgroup" "v1 (works, but v2 is recommended)"; fi
 
-# --- ports that kind/port-forward need
-for p in 6443; do
+# --- ports that kind/port-forward need (an existing cluster legitimately holds 6443)
+check_port() {
+  local p="$1"
   if (exec 3<>"/dev/tcp/127.0.0.1/${p}") 2>/dev/null; then add fail "port:${p}" "already in use"; else add ok "port:${p}" "free"; fi
-done
+}
+if kind get clusters 2>/dev/null | grep -qx "${CLUSTER}"; then
+  add ok "port:6443" "held by the existing '${CLUSTER}' cluster (expected)"
+else
+  check_port 6443
+fi
 
 # --- registry reachability for the pinned images (parallel, 25s cap)
 image_probe() {

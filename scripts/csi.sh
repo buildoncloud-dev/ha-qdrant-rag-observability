@@ -113,9 +113,12 @@ cmd_clean() {
 }
 
 # A real end-to-end assertion: PVC -> VolumeSnapshot -> restored PVC -> data read back.
+# A unique namespace per run keeps stale VolumeSnapshotContent (and the driver's node-local
+# snapshot list) from poisoning the next attempt.
 cmd_verify() {
-  local ns="csi-selftest"
-  cmd_clean >/dev/null
+  local ns
+  ns="csi-selftest-$(date +%s)"
+  trap 'kubectl delete ns "${ns}" --wait=false >/dev/null 2>&1 || true' EXIT
   kubectl create ns "${ns}" >/dev/null
 
   cat <<EOF | kubectl apply -f - >/dev/null
@@ -153,9 +156,14 @@ spec:
   volumeSnapshotClassName: qdrant-ssd-snap
   source: {persistentVolumeClaimName: source}
 EOF
+  WRITER_NODE=$(kubectl -n "${ns}" get pod writer -o jsonpath='{.spec.nodeName}')
+  [[ -n "${WRITER_NODE}" ]] || die "could not resolve the node that holds the selftest volume"
   wait_until 120 "VolumeSnapshot readyToUse" bash -c \
     "[[ \"\$(kubectl -n ${ns} get volumesnapshot selftest-snap -o jsonpath='{.status.readyToUse}' 2>/dev/null)\" == 'true' ]]" \
     || die "VolumeSnapshot never became ready: $(kubectl -n ${ns} describe volumesnapshot selftest-snap 2>&1 | tail -25)"
+
+  wait_until 120 "snapshot content bound" bash -c \
+    "[[ -n \"\$(kubectl get volumesnapshotcontent -o jsonpath='{range .items[?(@.spec.volumeSnapshotRef.name==\"selftest-snap\")]}{.status.snapshotHandle}{end}' 2>/dev/null)\" ]]" || true
 
   cat <<EOF | kubectl apply -f - >/dev/null
 apiVersion: v1
@@ -175,6 +183,7 @@ kind: Pod
 metadata: {name: reader, namespace: ${ns}}
 spec:
   restartPolicy: Never
+  nodeSelector: {kubernetes.io/hostname: "${WRITER_NODE}"}
   containers:
     - name: reader
       image: ${PYTHON_BASE_IMAGE}
@@ -189,10 +198,13 @@ EOF
     || die "restored PVC could not be read: $(kubectl -n ${ns} describe pod reader 2>&1 | tail -20)"
 
   local content
+  # hostpath snapshots are node-local: the restored volume can only bind on the node that holds
+  # the snapshot data, so the reader must be pinned there (regional snapshots do not need this).
   content=$(kubectl -n "${ns}" logs reader 2>/dev/null | tr -d '\r\n')
   [[ "${content}" == "snapshot-probe-ok" ]] || die "restored data mismatch: got '${content}'"
   ok "CSI snapshot verified end to end (PVC -> VolumeSnapshot -> restored PVC -> '${content}')"
-  kubectl -n "${ns}" delete ns "${ns}" --wait=false >/dev/null 2>&1 || true
+  kubectl delete ns "${ns}" --wait=false >/dev/null 2>&1 || true
+  trap - EXIT
 }
 
 case "${1:-ensure}" in

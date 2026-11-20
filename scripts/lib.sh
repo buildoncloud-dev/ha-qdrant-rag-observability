@@ -7,6 +7,8 @@ set -euo pipefail
 export PATH="${HOME}/.local/bin:${PATH}"
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# locally installed helpers (kubeconform etc. land in .cache/bin)
+export PATH="${REPO_ROOT}/.cache/bin:${PATH}"
 cd "${REPO_ROOT}"
 # shellcheck source=scripts/versions.env
 source "${REPO_ROOT}/scripts/versions.env"
@@ -65,7 +67,10 @@ phase_end() {
   [[ -n "${__PHASE_NAME}" ]] || return 0
   end_ms="$(now_ms)"; dur=$(( end_ms - __PHASE_START_MS ))
   ensure_results
-  printf '%s\t%s\t%d\t%s\n' "${__PHASE_NAME}" "${status}" "${dur}" "$(now_iso)" >> "${METRICS_DIR}/timings.tsv"
+  # PHASE_TIMINGS=0 skips recording: a warm `make up` must not overwrite the cold-start story
+  if [[ "${PHASE_TIMINGS:-1}" == "1" ]]; then
+    printf '%s\t%s\t%d\t%s\n' "${__PHASE_NAME}" "${status}" "${dur}" "$(now_iso)" >> "${METRICS_DIR}/timings.tsv"
+  fi
   if [[ "${status}" == "ok" ]]; then
     ok "phase done: ${__PHASE_NAME} ($(awk -v d="${dur}" 'BEGIN{printf "%.1fs", d/1000}'))"
   else

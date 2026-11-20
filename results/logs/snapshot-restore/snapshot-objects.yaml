@@ -4,8 +4,8 @@ kind: VolumeSnapshot
 metadata:
   annotations:
     kubectl.kubernetes.io/last-applied-configuration: |
-      {"apiVersion":"snapshot.storage.k8s.io/v1","kind":"VolumeSnapshot","metadata":{"annotations":{},"labels":{"app.kubernetes.io/part-of":"ha-qdrant-rag-observability"},"name":"qdrant-snap-dr-demo","namespace":"qdrant"},"spec":{"source":{"persistentVolumeClaimName":"qdrant-snapshots-qdrant-1"},"volumeSnapshotClassName":"qdrant-ssd-snap"}}
-  creationTimestamp: "2026-11-20T10:14:27Z"
+      {"apiVersion":"snapshot.storage.k8s.io/v1","kind":"VolumeSnapshot","metadata":{"annotations":{},"labels":{"app.kubernetes.io/part-of":"ha-qdrant-rag-observability"},"name":"qdrant-snap-dr-demo","namespace":"qdrant"},"spec":{"source":{"persistentVolumeClaimName":"qdrant-snapshots-qdrant-2"},"volumeSnapshotClassName":"qdrant-ssd-snap"}}
+  creationTimestamp: "2026-11-20T11:24:17Z"
   finalizers:
   - snapshot.storage.kubernetes.io/volumesnapshot-as-source-protection
   generation: 1
@@ -13,55 +13,55 @@ metadata:
     app.kubernetes.io/part-of: ha-qdrant-rag-observability
   name: qdrant-snap-dr-demo
   namespace: qdrant
-  resourceVersion: "13614"
-  uid: 38f851e7-55bc-4b35-a95d-80d1894b8c99
+  resourceVersion: "8839"
+  uid: 5c53ca9d-e0b3-4f6a-8df8-d693f8e80616
 spec:
   source:
-    persistentVolumeClaimName: qdrant-snapshots-qdrant-1
+    persistentVolumeClaimName: qdrant-snapshots-qdrant-2
   volumeSnapshotClassName: qdrant-ssd-snap
 status:
-  boundVolumeSnapshotContentName: snapcontent-38f851e7-55bc-4b35-a95d-80d1894b8c99
-  creationTime: "2026-11-20T10:14:27Z"
+  boundVolumeSnapshotContentName: snapcontent-5c53ca9d-e0b3-4f6a-8df8-d693f8e80616
+  creationTime: "2026-11-20T11:24:17Z"
   readyToUse: true
   restoreSize: 2Gi
 # VolumeSnapshotContent
       name: qdrant-snap-dr-demo
       namespace: qdrant
-      resourceVersion: "13603"
-      uid: 38f851e7-55bc-4b35-a95d-80d1894b8c99
+      resourceVersion: "3834"
+      uid: 02080cb6-c810-4a59-a3cc-c49ce8229e6c
   status:
-    creationTime: 1795169667196722237
+    creationTime: 1795171716768621062
     readyToUse: true
     restoreSize: 2147483648
-    snapshotHandle: 2ac0c7f0-e4cb-11f1-9926-46d021b7d81e
+    snapshotHandle: f064a238-e4cf-11f1-988b-1236fe8f305d
 - apiVersion: snapshot.storage.k8s.io/v1
   kind: VolumeSnapshotContent
   metadata:
     annotations:
       snapshot.storage.kubernetes.io/volumesnapshot-being-deleted: "yes"
-    creationTimestamp: "2026-11-20T10:09:52Z"
+    creationTimestamp: "2026-11-20T10:30:30Z"
     finalizers:
     - snapshot.storage.kubernetes.io/volumesnapshotcontent-bound-protection
     generation: 1
     labels:
-      snapshot.storage.kubernetes.io/managed-by: rag-ha-worker
-    name: snapcontent-72f4f30f-06d9-404a-97c6-4aca37e83399
+      snapshot.storage.kubernetes.io/managed-by: rag-ha-worker3
+    name: snapcontent-09cfec7f-df7e-4a85-a478-efdbe876929f
 --
       name: qdrant-snap-dr-demo
       namespace: qdrant
-      resourceVersion: "13036"
-      uid: 72f4f30f-06d9-404a-97c6-4aca37e83399
+      resourceVersion: "8828"
+      uid: 5c53ca9d-e0b3-4f6a-8df8-d693f8e80616
   status:
-    creationTime: 1795169392974682751
+    creationTime: 1795173857078907324
     readyToUse: true
     restoreSize: 2147483648
-    snapshotHandle: 874dd183-e4ca-11f1-9926-46d021b7d81e
+    snapshotHandle: ec1e10c9-e4d4-11f1-988b-1236fe8f305d
 - apiVersion: snapshot.storage.k8s.io/v1
   kind: VolumeSnapshotContent
   metadata:
     annotations:
       snapshot.storage.kubernetes.io/volumesnapshot-being-deleted: "yes"
-    creationTimestamp: "2026-11-20T09:12:02Z"
+    creationTimestamp: "2026-11-20T11:08:23Z"
     finalizers:
     - snapshot.storage.kubernetes.io/volumesnapshotcontent-bound-protection
     generation: 1
@@ -75,17 +75,17 @@ metadata:
     pv.kubernetes.io/bind-completed: "yes"
     pv.kubernetes.io/bound-by-controller: "yes"
     volume.beta.kubernetes.io/storage-provisioner: hostpath.csi.k8s.io
-    volume.kubernetes.io/selected-node: rag-ha-worker
+    volume.kubernetes.io/selected-node: rag-ha-worker3
     volume.kubernetes.io/storage-provisioner: hostpath.csi.k8s.io
-  creationTimestamp: "2026-11-20T10:14:30Z"
+  creationTimestamp: "2026-11-20T11:24:21Z"
   finalizers:
   - kubernetes.io/pvc-protection
   labels:
     app.kubernetes.io/part-of: ha-qdrant-rag-observability
   name: qdrant-restored
   namespace: qdrant
-  resourceVersion: "13639"
-  uid: 0928125d-1a6f-40df-ace6-57fb3220fffe
+  resourceVersion: "8866"
+  uid: 4b6a4338-2023-46d9-ba4b-7a5d424b0bfc
 spec:
   accessModes:
   - ReadWriteOnce
@@ -102,7 +102,7 @@ spec:
       storage: 2Gi
   storageClassName: qdrant-ssd
   volumeMode: Filesystem
-  volumeName: pvc-0928125d-1a6f-40df-ace6-57fb3220fffe
+  volumeName: pvc-4b6a4338-2023-46d9-ba4b-7a5d424b0bfc
 status:
   accessModes:
   - ReadWriteOnce

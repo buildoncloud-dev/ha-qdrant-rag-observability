@@ -7,7 +7,8 @@ ORDER=(smoke ingest-load bench-quant pod-kill node-drain snapshot-restore)
 mkdir -p "${LOGS_DIR}"
 
 run_one() {
-  local name="$1" script="${REPO_ROOT}/scripts/scenarios/${name}.sh"
+  local name="$1"
+  local script="${REPO_ROOT}/scripts/scenarios/${name}.sh"
   [[ -f "${script}" ]] || die "no such scenario: ${name}"
   local log="${LOGS_DIR}/scenario-${name}-${TS_UTC}.log"
   : > "${log}"

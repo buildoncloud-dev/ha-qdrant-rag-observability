@@ -10,6 +10,17 @@ cleanup() {
 trap cleanup EXIT
 
 TOTAL_START=$(now_ms)
+# A healthy pre-existing cluster means this is a warm re-run: exercise every phase, but do not
+# record phase timings, so results/metrics/timings.tsv keeps describing the cold start.
+if kind get clusters 2>/dev/null | grep -qx "${CLUSTER}" && kubectl --request-timeout=10s get --raw /readyz >/dev/null 2>&1; then
+  PHASE_TIMINGS=0
+  WARM=1
+  info "cluster '${CLUSTER}' is healthy: warm re-run (phase timings not recorded)"
+else
+  PHASE_TIMINGS=1
+  WARM=0
+fi
+export PHASE_TIMINGS
 info "make up - cluster '${CLUSTER}' (log: results/logs/up-${TS_UTC}.log)"
 
 # 1. cluster
@@ -48,5 +59,10 @@ bash scripts/collections.sh ensure
 phase_end ok
 
 TOTAL_MS=$(( $(now_ms) - TOTAL_START ))
-printf '%s\t%s\t%d\t%s\n' "up-total" "ok" "${TOTAL_MS}" "$(now_iso)" >> "${METRICS_DIR}/timings.tsv"
-ok "environment ready in $(awk -v d="${TOTAL_MS}" 'BEGIN{printf "%.1fs", d/1000}') - run 'make demo' for the full evidence run"
+if (( WARM == 1 )); then
+  printf '%s\t%s\t%d\t%s\n' "up-warm-total" "ok" "${TOTAL_MS}" "$(now_iso)" >> "${METRICS_DIR}/timings.tsv"
+  ok "environment healthy in $(awk -v d="${TOTAL_MS}" 'BEGIN{printf "%.1fs", d/1000}') (warm re-run, no changes)"
+else
+  printf '%s\t%s\t%d\t%s\n' "up-total" "ok" "${TOTAL_MS}" "$(now_iso)" >> "${METRICS_DIR}/timings.tsv"
+  ok "environment ready in $(awk -v d="${TOTAL_MS}" 'BEGIN{printf "%.1fs", d/1000}') - run 'make demo' for the full evidence run"
+fi

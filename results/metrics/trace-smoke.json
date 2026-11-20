@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "trace_id": "146292bef647bcb6ee7ea13ff96287f4",
+  "trace_id": "706510ecb4945fa7c512f232348178f6",
   "root": "rag.answer",
   "span_count": 6,
   "services": [
@@ -11,32 +11,32 @@
     {
       "service": "rag-api",
       "name": "rag.answer",
-      "duration_ms": 52.63
+      "duration_ms": 37.99
     },
     {
       "service": "rag-api",
       "name": "rag.search",
-      "duration_ms": 9.12
+      "duration_ms": 10.25
     },
     {
       "service": "rag-api",
       "name": "embed",
-      "duration_ms": 5.41
+      "duration_ms": 5.8
     },
     {
       "service": "rag-embed",
       "name": "embed.batch",
-      "duration_ms": 2.31
+      "duration_ms": 2.48
     },
     {
       "service": "rag-api",
       "name": "qdrant.search",
-      "duration_ms": 3.6
+      "duration_ms": 4.31
     },
     {
       "service": "rag-api",
       "name": "generate",
-      "duration_ms": 43.39
+      "duration_ms": 27.61
     }
   ],
   "missing": []

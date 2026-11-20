@@ -68,7 +68,7 @@ If `CSIStorageCapacity` is empty, the CSI DaemonSet lost `--enable-capacity` (se
 ### VolumeSnapshot stuck at `readyToUse: false`
 
 ```bash
-kubectl -n jqdrant get volumesnapshot
+kubectl -n qdrant get volumesnapshot
 kubectl get volumesnapshotcontent -o wide              # check LABELS: managed-by=<node>
 kubectl -n kube-system logs deploy/snapshot-controller --tail=30
 kubectl -n default logs ds/csi-hostpathplugin -c csi-snapshotter --tail=30

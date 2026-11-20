@@ -1,4 +1,12 @@
-{"target": "bench_scalar", "ref": "bench_float32", "k": 10, "queries": 10, "recall_at_k": 1.0, "recall_min": 1.0, "latency_ms_p50": 2.322, "latency_ms_p95": 2.727}
-{"target": "bench_binary", "ref": "bench_float32", "k": 10, "queries": 10, "recall_at_k": 0.98, "recall_min": 0.8, "latency_ms_p50": 2.24, "latency_ms_p95": 2.762}
-{"target": "bench_scalar", "ref": "bench_float32", "k": 10, "queries": 10, "recall_at_k": 1.0, "recall_min": 1.0, "latency_ms_p50": 2.266, "latency_ms_p95": 2.704}
-{"target": "bench_binary", "ref": "bench_float32", "k": 10, "queries": 10, "recall_at_k": 0.98, "recall_min": 0.8, "latency_ms_p50": 2.172, "latency_ms_p95": 2.841}
+{"target": "bench_scalar", "ref": "bench_float32", "k": 10, "queries": 40, "recall_at_k": 0.9025, "recall_min": 0.8, "latency_ms_p50": 4.657, "latency_ms_p95": 5.114}
+{"target": "bench_binary", "ref": "bench_float32", "k": 10, "queries": 40, "recall_at_k": 0.87, "recall_min": 0.2, "latency_ms_p50": 2.545, "latency_ms_p95": 3.005}
+{"target": "bench_scalar", "ref": "bench_float32", "k": 10, "queries": 40, "recall_at_k": 0.895, "recall_min": 0.8, "latency_ms_p50": 4.082, "latency_ms_p95": 4.545}
+{"target": "bench_binary", "ref": "bench_float32", "k": 10, "queries": 40, "recall_at_k": 0.8675, "recall_min": 0.2, "latency_ms_p50": 2.484, "latency_ms_p95": 2.816}
+{"target": "bench_scalar", "ref": "bench_float32", "k": 10, "queries": 40, "recall_at_k": 0.9, "recall_min": 0.8, "latency_ms_p50": 4.026, "latency_ms_p95": 4.479}
+{"target": "bench_binary", "ref": "bench_float32", "k": 10, "queries": 40, "recall_at_k": 0.875, "recall_min": 0.2, "latency_ms_p50": 2.33, "latency_ms_p95": 2.668}
+{"target": "bench_scalar", "ref": "bench_float32", "k": 10, "queries": 60, "recall_at_k": 0.9133, "recall_min": 0.8, "latency_ms_p50": 4.059, "latency_ms_p95": 4.632}
+{"target": "bench_binary", "ref": "bench_float32", "k": 10, "queries": 60, "recall_at_k": 0.8983, "recall_min": 0.2, "latency_ms_p50": 2.702, "latency_ms_p95": 3.141}
+{"target": "bench_scalar", "ref": "bench_float32", "k": 10, "queries": 40, "recall_at_k": 0.8925, "recall_min": 0.7, "latency_ms_p50": 4.358, "latency_ms_p95": 4.948}
+{"target": "bench_binary", "ref": "bench_float32", "k": 10, "queries": 40, "recall_at_k": 0.885, "recall_min": 0.2, "latency_ms_p50": 2.922, "latency_ms_p95": 3.497}
+{"target": "bench_scalar", "ref": "bench_float32", "k": 10, "queries": 100, "recall_at_k": 0.905, "recall_min": 0.7, "latency_ms_p50": 4.175, "latency_ms_p95": 4.611}
+{"target": "bench_binary", "ref": "bench_float32", "k": 10, "queries": 100, "recall_at_k": 0.892, "recall_min": 0.2, "latency_ms_p50": 2.475, "latency_ms_p95": 2.928}

@@ -23,7 +23,7 @@ else
 fi
 
 if command -v kubeconform >/dev/null 2>&1; then
-  run "kubeconform manifests" kubeconform -strict -summary -ignore-missing-schemas manifests/
+  run "kubeconform manifests" bash -c "kubeconform -strict -summary -ignore-missing-schemas \$(find manifests -name '*.yaml')"
 else
   warn "kubeconform missing (CI runs it) - skipped"
 fi

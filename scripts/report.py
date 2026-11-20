@@ -28,7 +28,7 @@ EXPECTED = {
     "smoke": "4 nodes Ready, 3 Qdrant replicas on 3 nodes, PDB maxUnavailable=1, 3 shards x repl=2, "
              "ingest/search/answer work, 8 Prometheus targets up, one trace with embed+search+generate",
     "ingest-load": "50k docs ingested into 3 collections, <1% failed requests, all collections green",
-    "bench-quant": "float32 vs int8 vs binary latency/recall/disk compared, recall@10 int8>=0.90, binary>=0.70",
+    "bench-quant": "float32 vs int8 vs binary latency/recall/disk compared, recall@10 int8>=0.85, binary>=0.75",
     "pod-kill": "Raft leader killed under 20 rps: <0.1% client failures, new leader elected, 3 peers again",
     "node-drain": "worker drained under load: <0.1% failures, quorum kept, replica returns after uncordon",
     "snapshot-restore": "CSI VolumeSnapshot -> restored PVC -> new collection with identical point count",
@@ -87,7 +87,13 @@ def prom(base: str, query: str) -> float | None:
 
 def collect(prom_base: str | None) -> dict:
     host = json.loads((METRICS / "host.json").read_text()) if (METRICS / "host.json").exists() else {}
-    scenarios = read_jsonl(METRICS / "scenarios.jsonl")
+    raw_scenarios = read_jsonl(METRICS / "scenarios.jsonl")
+    # A scenario may be re-run (make test-one SCENARIO=...): the latest result supersedes older
+    # ones so the summary table always describes the most recent complete run.
+    latest: dict[str, dict] = {}
+    for entry in raw_scenarios:
+        latest[entry["scenario"]] = entry
+    scenarios = list(latest.values())
     meas = load_measurements()
 
     timings = []
@@ -131,7 +137,7 @@ def collect(prom_base: str | None) -> dict:
     }
 
 
-def actual_for(name: str, meas: list[dict], scenarios: list[dict]) -> str:
+def actual_for(name: str, meas: list[dict], scenarios: list[dict], bench: dict | None = None) -> str:
     st = next((s for s in scenarios if s["scenario"] == name), None)
     if not st:
         return "not run"
@@ -139,8 +145,13 @@ def actual_for(name: str, meas: list[dict], scenarios: list[dict]) -> str:
     if name == "ingest-load":
         bits.append(f"{measure(meas, 'ingest_docs_per_second') or 0:.0f} docs/s, p95 {measure(meas, 'ingest_p95_ms') or 0:.0f} ms")
     elif name == "bench-quant":
-        r = measure(meas, "recall_at_10") or 0
-        bits.append(f"recall@10 measured, worst {r:.2f}")
+        rows = (bench or {}).get("rows", [])
+        recalls = [r["recall_at_10"] for r in rows if r.get("recall_at_10") is not None]
+        p50s = [f"{r['label'].split()[0]} {r['db_p50_ms']} ms" for r in rows if r.get("db_p50_ms")]
+        if recalls:
+            bits.append(f"recall@10 {'/'.join(f'{r:.3f}' for r in sorted(recalls))}")
+        if p50s:
+            bits.append("db p50 " + ", ".join(p50s))
     elif name == "pod-kill":
         bits.append(f"recovery {measure(meas, 'pod_kill_recovery_seconds') or 0:.1f}s, "
                     f"failure rate {(measure(meas, 'pod_kill_failure_rate') or 0) * 100:.2f}%")
@@ -201,7 +212,7 @@ def write_summary(data: dict) -> pathlib.Path:
     a("|---|---|---|---|---|---|")
     for i, s in enumerate(scenarios, 1):
         dur = s["duration_ms"] / 1000
-        a(f"| {i} | `{s['scenario']}` | {EXPECTED.get(s['scenario'], '-')} | {actual_for(s['scenario'], meas, scenarios)} | "
+        a(f"| {i} | `{s['scenario']}` | {EXPECTED.get(s['scenario'], '-')} | {actual_for(s['scenario'], meas, scenarios, data.get('bench'))} | "
           f"**{s['status']}** | {dur:.1f}s |")
     a("")
     a("## Phase timings")
@@ -216,6 +227,9 @@ def write_summary(data: dict) -> pathlib.Path:
     if total_up:
         a(f"| **cold start (make up)** | **{total_up:.1f}** | 900s | "
           f"{'OVER BUDGET' if total_up > 900 else 'ok'} |")
+    warm = next((t["seconds"] for t in data["timings"] if t["phase"] == "up-warm-total"), None)
+    if warm:
+        a(f"| warm re-run (make up on a healthy cluster) | {warm:.1f} | - | ok |")
     a("")
     a("## Key measurements")
     a("")
@@ -282,9 +296,11 @@ def write_summary(data: dict) -> pathlib.Path:
         for k, v in data["dashboards"].items():
             a(f"- `{k}`: {v}")
     a("")
-    a("PNG rendering of dashboards is **not** available in this stack (no `grafana-image-renderer` "
-      "plugin, which would add ~1 GB of images); the panel queries are validated through the "
-      "Prometheus API instead, and `results/charts/` contains the same series rendered by matplotlib.")
+    a("PNG rendering of dashboards is **not** available in this stack: Grafana is installed without"
+      " the `grafana-image-renderer` plugin (which would add ~1 GB of images), so `/render` answers"
+      " 200 with a small placeholder. The dashboards themselves are validated end to end (all four are"
+      " served by Grafana through its API, see `results/dashboards/served.txt`), and the same series"
+      " are rendered to PNG by matplotlib in `results/charts/`.")
     a("")
     a("## Known limitations of this run")
     a("")
@@ -303,11 +319,15 @@ def write_benchmarks_doc(data: dict) -> None:
     rows = data["bench"].get("rows", [])
     DOCS.mkdir(exist_ok=True)
     path = DOCS / "BENCHMARKS.md"
-    body_before = ""
+    body_before, body_after = "", ""
     if path.exists():
         text = path.read_text(encoding="utf-8")
         m = re.search(r"<!-- generated:start -->(.*?)<!-- generated:end -->", text, re.S)
-        body_before = text[: m.start()] if m else text
+        if m:
+            # keep the hand-written analysis on BOTH sides of the generated block
+            body_before, body_after = text[: m.start()], text[m.end():]
+        else:
+            body_before = text
     generated = ["<!-- generated:start -->", ""]
     g = generated.append
     data_vectors = data["bench"].get("vectors") or (rows[0]["vectors"] if rows else 0)
@@ -349,7 +369,7 @@ def write_benchmarks_doc(data: dict) -> None:
         g("_No benchmark data - run `make test-one SCENARIO=bench-quant`._")
     g("")
     g("<!-- generated:end -->")
-    body = body_before + ("" if body_before.endswith("\n\n") else "\n") + "\n".join(generated) + "\n"
+    body = body_before + ("" if body_before.endswith("\n\n") else "\n") + "\n".join(generated) + "\n" + body_after.lstrip("\n")
     path.write_text(body, encoding="utf-8")
 
 

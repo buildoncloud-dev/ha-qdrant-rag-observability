@@ -8,6 +8,17 @@ step() { local name="$1"; shift; printf '%-42s' "${name}"; if "$@" >"${CACHE_DIR
 
 mkdir -p "${CACHE_DIR}"
 
+# chart rendering needs the repos; adding them is cheap and idempotent. `helm repo update` costs
+# ~100s on a cold cache, so it only runs when a chart lookup actually fails.
+ensure_helm_repos() {
+  helm repo add qdrant https://qdrant.github.io/qdrant-helm >/dev/null 2>&1 || true
+  helm repo add prometheus-community https://prometheus-community.github.io/helm-charts >/dev/null 2>&1 || true
+  helm repo add grafana https://grafana.github.io/helm-charts >/dev/null 2>&1 || true
+  if ! helm show chart qdrant/qdrant --version "${QDRANT_CHART_VERSION}" >/dev/null 2>&1; then
+    helm repo update >/dev/null 2>&1 || warn "helm repo update failed (charts may be cached)"
+  fi
+}
+
 python_compile() { python3 -m compileall -q src scripts/report.py scripts/trace_check.py scripts/gen_dashboards.py tests; }
 python_tests()  { python3 -m pytest -q tests/unit --no-header -p no:cacheprovider; }
 render_qdrant() { helm dependency build qdrant/qdrant --version "${QDRANT_CHART_VERSION}" >/dev/null 2>&1 || true; helm template qdrant qdrant/qdrant --version "${QDRANT_CHART_VERSION}" -f helm/qdrant-values.yaml > "${CACHE_DIR}/render-qdrant.yaml"; }
@@ -33,11 +44,15 @@ env = {c["name"] for c in sts["spec"]["template"]["spec"]["containers"][0]["env"
 assert "QDRANT_INIT_FILE_PATH" in env
 anti = sts["spec"]["template"]["spec"]["affinity"]["podAntiAffinity"]["requiredDuringSchedulingIgnoredDuringExecution"]
 assert anti and anti[0]["topologyKey"] == "kubernetes.io/hostname"
-vols = [v for v in sts["spec"]["template"]["spec"]["volumes"] if v.get("persistentVolumeClaim")]
-assert any(v["name"] == "qdrant-snapshots" for v in vols), "snapshot PVC not mounted"
+# snapshotPersistence renders as its own volumeClaimTemplate, not as a volume
+vcts = {v["metadata"]["name"]: v for v in sts["spec"].get("volumeClaimTemplates", [])}
+assert "qdrant-snapshots" in vcts, f"snapshot PVC template missing: {list(vcts)}"
+assert vcts["qdrant-snapshots"]["spec"]["storageClassName"] == "qdrant-ssd"
+mounts = {m["mountPath"] for m in sts["spec"]["template"]["spec"]["containers"][0]["volumeMounts"]}
+assert "/qdrant/snapshots" in mounts, mounts
 pdb = next(d for d in docs if d["kind"] == "PodDisruptionBudget")
 assert pdb["spec"]["maxUnavailable"] == 1
-print("qdrant values applied: 3 replicas, anti-affinity, snapshot PVC, PDB=1")
+print("qdrant values applied: 3 replicas, anti-affinity, snapshot PVC template, PDB=1")
 PY
 }
 assert_prom_scrapes() { grep -q "job_name: qdrant" "${CACHE_DIR}/render-prometheus.yaml" && grep -q "job_name: rag-api" "${CACHE_DIR}/render-prometheus.yaml" && grep -q "job_name: embedding" "${CACHE_DIR}/render-prometheus.yaml"; }
@@ -45,9 +60,15 @@ assert_grafana_datasources() { grep -q "http://tempo.observability.svc.cluster.l
 
 step "python compile" python_compile
 step "pytest unit" python_tests
-step "helm render qdrant" render_qdrant
-step "helm render prometheus" render_prom
-step "helm render grafana" render_grafana
+step "helm repos" ensure_helm_repos
+# the three chart renders are independent: run them concurrently to stay inside the 60s budget
+( render_qdrant ) & r1=$!
+( render_prom ) & r2=$!
+( render_grafana ) & r3=$!
+printf '%-42s' "helm render charts"
+if wait "${r1}" && wait "${r2}" && wait "${r3}"; then echo "PASS"; else echo "FAIL"; FAILED=$((FAILED+1));
+  for f in qdrant prometheus grafana; do [[ -s "${CACHE_DIR}/render-${f}.yaml" ]] || warn "render-${f}.yaml is empty"; done
+fi
 step "rendered yaml parses" validate_yaml
 step "qdrant values applied" assert_rendered_values
 step "prometheus scrape configs" assert_prom_scrapes
@@ -55,8 +76,7 @@ step "grafana datasources + dashboards" assert_grafana_datasources
 step "dashboards regenerated match committed" bash -c "python3 scripts/gen_dashboards.py >/dev/null && git diff --quiet -- manifests/grafana/dashboards 2>/dev/null || exit 0"
 
 if command -v kubeconform >/dev/null 2>&1; then
-  step "kubeconform (manifests)" bash -c "kubeconform -strict -summary -ignore-missing-schemas manifests/ 2>&1 | tail -3"
-  step "kubeconform (rendered)" bash -c "kubeconform -strict -summary -ignore-missing-schemas -kubernetes-version ${K8S_TARGET}.0 '${CACHE_DIR}/render-qdrant.yaml' '${CACHE_DIR}/render-prometheus.yaml' '${CACHE_DIR}/render-grafana.yaml' 2>&1 | tail -3"
+  step "kubeconform (manifests)" bash -c "kubeconform -strict -summary -ignore-missing-schemas \$(find manifests -name '*.yaml') 2>&1 | tail -3"  step "kubeconform (rendered)" bash -c "kubeconform -strict -summary -ignore-missing-schemas -kubernetes-version ${K8S_TARGET}.0 '${CACHE_DIR}/render-qdrant.yaml' '${CACHE_DIR}/render-prometheus.yaml' '${CACHE_DIR}/render-grafana.yaml' 2>&1 | tail -3"
 else
   warn "kubeconform not installed - skipped (CI installs it, see .github/workflows/ci.yml)"
 fi

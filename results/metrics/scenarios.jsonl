@@ -1,13 +1,16 @@
-{"scenario":"smoke","status":"FAIL","duration_ms":474173,"started_at":"2026-11-20T09:28:35Z","assertions_passed":24,"assertions_failed":3,"reason":"unexpected error (line ?)"}
-{"scenario":"smoke","status":"PASS","duration_ms":10449,"started_at":"2026-11-20T09:38:22Z","assertions_passed":28,"assertions_failed":0,"reason":""}
-{"scenario":"ingest-load","status":"PASS","duration_ms":13864,"started_at":"2026-11-20T09:44:42Z","assertions_passed":8,"assertions_failed":0,"reason":""}
-{"scenario":"bench-quant","status":"FAIL","duration_ms":1635,"started_at":"2026-11-20T09:45:05Z","assertions_passed":0,"assertions_failed":0,"reason":"unexpected error (line ?)"}
-{"scenario":"bench-quant","status":"FAIL","duration_ms":17358,"started_at":"2026-11-20T09:45:17Z","assertions_passed":2,"assertions_failed":1,"reason":""}
-{"scenario":"bench-quant","status":"FAIL","duration_ms":37600,"started_at":"2026-11-20T09:47:31Z","assertions_passed":2,"assertions_failed":1,"reason":""}
-{"scenario":"pod-kill","status":"FAIL","duration_ms":118573,"started_at":"2026-11-20T09:48:40Z","assertions_passed":7,"assertions_failed":1,"reason":""}
-{"scenario":"node-drain","status":"PASS","duration_ms":194732,"started_at":"2026-11-20T09:55:57Z","assertions_passed":8,"assertions_failed":0,"reason":""}
-{"scenario":"snapshot-restore","status":"FAIL","duration_ms":2897,"started_at":"2026-11-20T09:59:20Z","assertions_passed":0,"assertions_failed":0,"reason":"unexpected error (line ?)"}
-{"scenario":"snapshot-restore","status":"FAIL","duration_ms":5825,"started_at":"2026-11-20T10:00:41Z","assertions_passed":3,"assertions_failed":0,"reason":"unexpected error (line ?)"}
-{"scenario":"snapshot-restore","status":"FAIL","duration_ms":166391,"started_at":"2026-11-20T10:01:17Z","assertions_passed":6,"assertions_failed":1,"reason":""}
-{"scenario":"snapshot-restore","status":"FAIL","duration_ms":176126,"started_at":"2026-11-20T10:04:36Z","assertions_passed":6,"assertions_failed":2,"reason":""}
-{"scenario":"snapshot-restore","status":"PASS","duration_ms":17476,"started_at":"2026-11-20T10:14:20Z","assertions_passed":10,"assertions_failed":0,"reason":""}
+{"scenario":"smoke","status":"PASS","duration_ms":17255,"started_at":"2026-11-20T10:37:25Z","assertions_passed":28,"assertions_failed":0,"reason":""}
+{"scenario":"ingest-load","status":"PASS","duration_ms":277836,"started_at":"2026-11-20T10:37:44Z","assertions_passed":8,"assertions_failed":0,"reason":""}
+{"scenario":"bench-quant","status":"PASS","duration_ms":65872,"started_at":"2026-11-20T10:42:23Z","assertions_passed":3,"assertions_failed":0,"reason":""}
+{"scenario":"pod-kill","status":"PASS","duration_ms":117104,"started_at":"2026-11-20T10:43:31Z","assertions_passed":8,"assertions_failed":0,"reason":""}
+{"scenario":"node-drain","status":"PASS","duration_ms":169147,"started_at":"2026-11-20T10:45:29Z","assertions_passed":8,"assertions_failed":0,"reason":""}
+{"scenario":"snapshot-restore","status":"PASS","duration_ms":28573,"started_at":"2026-11-20T10:48:19Z","assertions_passed":10,"assertions_failed":0,"reason":""}
+{"scenario":"bench-quant","status":"PASS","duration_ms":68374,"started_at":"2026-11-20T10:52:56Z","assertions_passed":3,"assertions_failed":0,"reason":""}
+{"scenario":"bench-quant","status":"PASS","duration_ms":64120,"started_at":"2026-11-20T10:55:41Z","assertions_passed":3,"assertions_failed":0,"reason":""}
+{"scenario":"bench-quant","status":"PASS","duration_ms":90571,"started_at":"2026-11-20T10:57:02Z","assertions_passed":3,"assertions_failed":0,"reason":""}
+{"scenario":"smoke","status":"PASS","duration_ms":18005,"started_at":"2026-11-20T11:12:45Z","assertions_passed":28,"assertions_failed":0,"reason":""}
+{"scenario":"ingest-load","status":"PASS","duration_ms":277495,"started_at":"2026-11-20T11:13:04Z","assertions_passed":8,"assertions_failed":0,"reason":""}
+{"scenario":"bench-quant","status":"FAIL","duration_ms":71193,"started_at":"2026-11-20T11:17:43Z","assertions_passed":2,"assertions_failed":1,"reason":""}
+{"scenario":"pod-kill","status":"PASS","duration_ms":117076,"started_at":"2026-11-20T11:18:56Z","assertions_passed":8,"assertions_failed":0,"reason":""}
+{"scenario":"node-drain","status":"PASS","duration_ms":190897,"started_at":"2026-11-20T11:20:54Z","assertions_passed":8,"assertions_failed":0,"reason":""}
+{"scenario":"snapshot-restore","status":"PASS","duration_ms":22291,"started_at":"2026-11-20T11:24:07Z","assertions_passed":10,"assertions_failed":0,"reason":""}
+{"scenario":"bench-quant","status":"PASS","duration_ms":67423,"started_at":"2026-11-20T11:27:38Z","assertions_passed":3,"assertions_failed":0,"reason":""}
